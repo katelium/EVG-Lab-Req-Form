@@ -942,7 +942,47 @@
          apparatus  — [name, qty] or [name, qty, tick-box name] when the wording differs from APPARATUS_MASTER
          safety / precautions — optional; true = Yes, false = Not applicable. Omit to leave them for the teacher. */
     const CHEM_LIBRARY = {
-      /* Topical practicals, filed by chapter (Syllabus = "Topical"). Source: Requisition Form - QA 2026 (Reeve). */
+      /* Topical practicals, filed by chapter (Syllabus = "Topical"). */
+      /* Source: Chapter 1 Prac 1 Lab Req 2025 and Chapter 1 Prac 2 Lab Req 2027 (Pris). */
+      "Topical|Ch 1 – Experimental Chemistry": [
+        {
+          title: "Chpt 1: Prac 1 – Measuring Physical Quantities (pair work)", candidates: 40, setsPerLab: 40,
+          bench: [null, null, null, null, null, null, null, null, null, null],
+          chemicals: [
+            { name: "Universal indicator", qty: "1 bottle", notes: "" },
+            { name: "Baking soda (sodium hydrogencarbonate)", qty: "2 g in a bottle", notes: "" },
+            { name: "Citric acid", qty: "30 cm³", notes: "" },
+          ],
+          apparatus: [
+            ["Beaker (250 cm³)", 1],
+            ["Teat pipette", 1, "Dropper / teat pipette"],
+            ["Measuring cylinder (50 ml)", 1, "Measuring cylinder"],
+            ["Electronic balance (shared)", 1, "Electronic balance"],
+            ["Thermometer", 1],
+          ],
+          safety: [true, true, true, false, false, false],
+          precautions: [true, true, false, false]
+        },
+        {
+          title: "Chpt 1: Prac 2 – Filtration, Evaporation and Crystallisation (pair work)", candidates: 40, setsPerLab: 40,
+          bench: [null, null, null, null, null, null, null, null, null, null],
+          chemicals: [
+            { name: "Mixture A: salt and sand", qty: "1 container", notes: "Container labelled 'Mixture A'" },
+            { name: "Dilute sulfuric acid", qty: "1", notes: "" },
+            { name: "Copper(II) oxide", qty: "1 bottle", notes: "" },
+          ],
+          apparatus: [
+            ["Beaker (250 cm³)", 2],
+            ["Measuring cylinder (50 ml)", 1, "Measuring cylinder"],
+            ["Glass rod", 1],
+            ["Beaker (100 cm³)", 1],
+            ["Spatula", 2],
+          ],
+          safety: [true, true, true, false, false, false],
+          precautions: [true, true, false, false]
+        },
+      ],
+      /* Source: Requisition Form - QA 2026 (Reeve). */
       "Topical|Ch 9 – Qualitative Analysis": [
         {
           title: "Qualitative Analysis (QA) – Tests for Cations, Anions and Gases", candidates: 40, setsPerLab: 40,
