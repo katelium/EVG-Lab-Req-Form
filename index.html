@@ -474,6 +474,196 @@
       margin-left: 6px
     }
 
+    .homeGrid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 18px;
+      margin-top: 18px
+    }
+
+    .subjCard {
+      background: var(--card);
+      border-radius: 18px;
+      box-shadow: var(--shadow);
+      padding: 22px 20px;
+      text-align: left;
+      border: 3px solid transparent;
+      cursor: pointer;
+      font-family: 'Nunito', sans-serif;
+      color: var(--text);
+      transition: transform .12s, box-shadow .12s;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      min-height: 170px
+    }
+
+    .subjCard:hover,
+    .subjCard:focus {
+      transform: translateY(-3px);
+      box-shadow: 0 8px 18px rgba(0, 0, 0, .1);
+      outline: none
+    }
+
+    .subjCard .emo {
+      font-size: 2.4rem;
+      line-height: 1
+    }
+
+    .subjCard .nm {
+      font-family: 'Fredoka One', cursive;
+      font-size: 1.35rem
+    }
+
+    .subjCard .ds {
+      font-size: .88rem;
+      font-weight: 600;
+      color: #555
+    }
+
+    .subjCard .go {
+      margin-top: auto;
+      font-weight: 800;
+      font-size: .9rem
+    }
+
+    .subjCard.lss { border-color: #e8d478; background: linear-gradient(180deg, #fffbe3, #fff 60%) }
+    .subjCard.bio { border-color: #8fdcae; background: linear-gradient(180deg, #eafbf0, #fff 60%) }
+    .subjCard.chem { border-color: #f591ab; background: linear-gradient(180deg, #fff0f4, #fff 60%) }
+    .subjCard.phy { border-color: #a99ad8; background: linear-gradient(180deg, #f3effd, #fff 60%) }
+
+    @media(max-width:600px) {
+      .homeGrid {
+        grid-template-columns: 1fr
+      }
+    }
+
+    .pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center
+    }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: #fff;
+      border: 2px solid #d8def0;
+      border-radius: 20px;
+      padding: 6px 12px;
+      min-height: 40px;
+      font-weight: 700;
+      font-size: .9rem;
+      cursor: pointer;
+      user-select: none
+    }
+
+    .pill input {
+      width: 18px;
+      height: 18px;
+      min-height: 18px;
+      accent-color: var(--credit);
+      cursor: pointer
+    }
+
+    .pill:has(input:checked) {
+      background: var(--teal);
+      border-color: #7fd4c8
+    }
+
+    .gBtn {
+      min-width: 56px;
+      min-height: 40px;
+      border-radius: 20px;
+      border: 2px solid #d8def0;
+      background: #fff;
+      font-family: 'Nunito', sans-serif;
+      font-weight: 800;
+      font-size: .9rem;
+      cursor: pointer;
+      padding: 6px 12px
+    }
+
+    .gBtn.on {
+      background: var(--purple);
+      border-color: #a99ad8
+    }
+
+    .formTop {
+      display: flex;
+      justify-content: flex-start;
+      margin-bottom: 6px
+    }
+
+    .restoreBar {
+      display: none;
+      background: var(--yellow);
+      border-radius: 14px;
+      box-shadow: var(--shadow);
+      padding: 12px 16px;
+      margin-bottom: 18px;
+      font-weight: 700;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap
+    }
+
+    .restoreBar span {
+      flex: 1;
+      min-width: 220px
+    }
+
+    .session .dup {
+      position: absolute;
+      top: 8px;
+      right: 58px
+    }
+
+    .searchWrap {
+      margin-bottom: 14px
+    }
+
+    .searchResults {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      margin-top: 8px
+    }
+
+    .searchResults button {
+      text-align: left;
+      background: #fff;
+      border: 2px solid var(--pink);
+      border-radius: 12px;
+      padding: 8px 12px;
+      font-family: 'Nunito', sans-serif;
+      font-size: .9rem;
+      color: var(--text);
+      cursor: pointer;
+      min-height: 44px
+    }
+
+    .searchResults button:hover,
+    .searchResults button:focus {
+      background: #fff5f8;
+      outline: none
+    }
+
+    .searchResults .hit {
+      display: block;
+      font-size: .8rem;
+      color: #666;
+      font-weight: 600
+    }
+
+    .searchResults mark {
+      background: var(--yellow);
+      border-radius: 4px;
+      padding: 0 2px
+    }
+
     @media(max-width:480px) {
 
       .chemTop .nm,
@@ -485,9 +675,25 @@
 </head>
 
 <body>
-  <div class="wrap">
+  <!-- HOME -->
+  <div class="wrap" id="homeView" style="display:none">
     <h1>🧪 Science Laboratory Requisition Form</h1>
     <div class="subtitle"> Evergreen Secondary School</div>
+    <p class="muted" style="text-align:center;margin-top:6px">Choose your subject to start a requisition.</p>
+    <div class="homeGrid" id="homeGrid"></div>
+  </div>
+
+  <!-- FORM -->
+  <div class="wrap" id="formView" style="display:none">
+    <div class="formTop"><button class="btn small" onclick="goHome()">🏠 Home</button></div>
+    <h1 id="formHeading">🧪 Science Laboratory Requisition Form</h1>
+    <div class="subtitle"> Evergreen Secondary School</div>
+
+    <div class="restoreBar" id="restoreBar">
+      <span id="restoreMsg">📝 You have unsaved work from earlier.</span>
+      <button class="btn small mint" onclick="restoreAutosave()">↩️ Restore</button>
+      <button class="btn small" onclick="discardAutosave()">✨ Start fresh</button>
+    </div>
 
     <!-- A: TEACHER & DATE -->
     <div class="card sectA">
@@ -495,18 +701,11 @@
       <div class="notice">Teachers who wish to use science apparatus and materials are required to complete this form at
         least <u><b>THREE DAYS</b></u> prior to the date required.</div>
       <div class="warn" id="threeDayWarn">⚠️ Heads up: your earliest session is fewer than three working days from the
-        submission date. The lab staff may not have enough preparation time.</div>
+        submission date (weekends and public holidays are not counted). The lab staff may not have enough preparation time.</div>
       <div class="row">
         <div><label for="teacherName">Name of teacher</label>
           <select id="teacherName"
-            onchange="document.getElementById('teacherOther').style.display=this.value==='Other'?'block':'none'">
-            <option>Joan</option>
-            <option selected>Pris</option>
-            <option>Reeve</option>
-            <option>Xiao Hui</option>
-            <option>Zi Hui</option>
-            <option>Other</option>
-          </select>
+            onchange="document.getElementById('teacherOther').style.display=this.value==='Other'?'block':'none'"></select>
           <input type="text" id="teacherOther" placeholder="Enter name" style="display:none;margin-top:6px">
         </div>
         <div><label for="subDate">Date of submission</label><input type="date" id="subDate"></div>
@@ -524,51 +723,18 @@
     <!-- C: EXPERIMENT -->
     <div class="card sectC">
       <h2>⚗️ Experiment Title</h2>
+      <div class="searchWrap" id="searchWrap">
+        <label for="expSearch">🔍 Search saved experiments</label>
+        <input type="text" id="expSearch" autocomplete="off" oninput="searchExperiments()"
+          placeholder="e.g. thymolphthalein, magnesium, gas syringe, 2019">
+        <div class="searchResults" id="searchResults"></div>
+      </div>
       <div class="row">
         <div><label for="selSyllabus">Syllabus</label>
-          <select id="selSyllabus" onchange="cascade()">
-            <option value="">— select —</option>
-            <option>6092</option>
-            <option>5086</option>
-            <option>Other</option>
-          </select>
+          <select id="selSyllabus" onchange="fillYearOptions();cascade()"></select>
         </div>
         <div><label for="selYear">Year</label>
-          <select id="selYear" onchange="cascade()">
-            <option value="">— select —</option>
-            <option>1996</option>
-            <option>1997</option>
-            <option>1998</option>
-            <option>1999</option>
-            <option>2000</option>
-            <option>2001</option>
-            <option>2002</option>
-            <option>2003</option>
-            <option>2004</option>
-            <option>2005</option>
-            <option>2006</option>
-            <option>2007</option>
-            <option>2008</option>
-            <option>2009</option>
-            <option>2010</option>
-            <option>2011</option>
-            <option>2012</option>
-            <option>2013</option>
-            <option>2014</option>
-            <option>2015</option>
-            <option>2016</option>
-            <option>2017</option>
-            <option>2018</option>
-            <option>2019</option>
-            <option>2020</option>
-            <option>2021</option>
-            <option>2022</option>
-            <option>2023</option>
-            <option>2024</option>
-            <option>2025</option>
-            <option>2026</option>
-            <option>Other</option>
-          </select>
+          <select id="selYear" onchange="cascade()"></select>
         </div>
         <div><label for="selTitle">Saved titles</label>
           <select id="selTitle" onchange="titlePicked()">
@@ -582,16 +748,17 @@
         </div>
       </div>
       <div class="row">
-        <div><label for="numCandidates">Number of candidates</label><input type="number" id="numCandidates" min="1"
-            value="40"></div>
-        <div><label for="setsPerLab">Number of sets per lab</label><input type="number" id="setsPerLab" min="1"
-            value="40"></div>
+        <div><label for="numCandidates">Number of candidates</label><input type="text" id="numCandidates" inputmode="numeric" autocomplete="off"
+            value="40" onfocus="this.select()" oninput="this.value=this.value.replace(/[^0-9]/g,'')"></div>
+        <div><label for="setsPerLab">Number of sets per lab</label><input type="text" id="setsPerLab" inputmode="numeric" autocomplete="off"
+            value="40" onfocus="this.select()" oninput="this.value=this.value.replace(/[^0-9]/g,'')"></div>
       </div>
     </div>
 
     <!-- D: CHEMICALS -->
     <div class="card sectD">
-      <h2>🧫 Requisition List — Chemicals</h2>
+      <h2 id="chemHeading">🧫 Requisition List — Chemicals</h2>
+      <div id="benchWrap">
       <h3 style="font-family:'Fredoka One',cursive;font-size:1rem;margin-bottom:6px">Communal bench reagents</h3>
       <p class="muted" style="margin-bottom:8px">Tick the reagents provided at the communal bench. Concentrations are pre-filled with the usual values — change any if needed.</p>
       <table class="list" id="benchTable">
@@ -600,9 +767,10 @@
         </thead>
         <tbody id="benchBody"></tbody>
       </table>
-      <h3 style="font-family:'Fredoka One',cursive;font-size:1rem;margin:16px 0 8px">Other chemicals / solutions</h3>
+      </div>
+      <h3 style="font-family:'Fredoka One',cursive;font-size:1rem;margin:16px 0 8px" id="chemSubHeading">Other chemicals / solutions</h3>
       <div id="chemList"></div>
-      <button class="btn mint" onclick="addChem()">➕ Add chemical</button>
+      <button class="btn mint" onclick="addChem()" id="addChemBtn">➕ Add chemical</button>
     </div>
 
     <!-- E: APPARATUS -->
@@ -689,9 +857,20 @@
 
   <script>
     /* ================= CONFIG — edit this block to customise ================= */
-    const LABS = ["Chem Lab 1", "Chem Lab 2"];
+    const CHEM_LABS = ["Chem Lab 1", "Chem Lab 2"];
 
-    const APPARATUS_MASTER = [
+    /* Singapore public holidays (incl. in-lieu Mondays) — not counted as working days in the three-day check.
+       Add next year's dates when MOM announces them (usually mid-year). */
+    const PUBLIC_HOLIDAYS = [
+      // 2026
+      "2026-01-01", "2026-02-17", "2026-02-18", "2026-03-21", "2026-04-03", "2026-05-01", "2026-05-27",
+      "2026-05-31", "2026-06-01", "2026-08-09", "2026-08-10", "2026-11-08", "2026-11-09", "2026-12-25",
+      // 2027
+      "2027-01-01", "2027-02-06", "2027-02-07", "2027-02-08", "2027-03-10", "2027-03-26", "2027-05-01",
+      "2027-05-17", "2027-05-20", "2027-08-09", "2027-10-28", "2027-12-25"
+    ];
+
+    const CHEM_APPARATUS = [
       "Beaker (100 cm³)", "Beaker (250 cm³)", "Boiling tube", "Bunsen burner", "Burette + burette clamp and stand",
       "Conical flask (250 cm³)", "Crucible + lid", "Delivery tube (boiling-tube)", "Delivery tube (test-tube)",
       "Dropper / teat pipette", "Electronic balance", "Evaporating dish", "Filter funnel", "Filter paper strips",
@@ -703,7 +882,7 @@
     ];
 
     /* Communal bench reagents — name, chemical formula, default concentration, and whether it takes the mol/dm³ unit */
-    const BENCH_REAGENTS = [
+    const CHEM_BENCH = [
       { name: "dilute hydrochloric acid", formula: "HCl", conc: "2", molar: true },
       { name: "dilute nitric acid", formula: "HNO3", conc: "1", molar: true },
       { name: "dilute sulfuric acid", formula: "H2SO4", conc: "0.5", molar: true },
@@ -715,14 +894,45 @@
       { name: "aqueous potassium manganate(VII)", formula: "KMnO4", conc: "0.02", molar: true },
       { name: "aluminium foil", formula: "Al", conc: "1 cm × 1 cm", molar: false }
     ];
-    /* Subscript the digits in a chemical formula (e.g. H2SO4 → H₂SO₄), leaving units like cm³/dm³ alone. */
+    /* Subscript the digits inside chemical formulae (H2SO4 → H₂SO₄, CuSO4·5H2O → CuSO₄·5H₂O, (NH4)2Fe(SO4)2 …).
+       Only tokens made entirely of element symbols, brackets and digits are changed, so vial codes (B121, B43),
+       question labels (Q1, R2) and units (cm3, dm3) are left as typed. */
+    const ELEMENTS = new Set(("H He Li Be B C N O F Ne Na Mg Al Si P S Cl Ar K Ca Sc Ti V Cr Mn Fe Co Ni Cu Zn " +
+      "Ga Ge As Se Br Kr Rb Sr Ag Cd Sn Sb I Ba Pt Au Hg Pb Bi").split(" "));
+    function formulaHTML(tok) {
+      let i = 0, out = "", syms = new Set(), nums = [], prev = "start";
+      while (i < tok.length) {
+        const c = tok[i];
+        if (/[A-Z]/.test(c)) {
+          let sym = c;
+          if (i + 1 < tok.length && /[a-z]/.test(tok[i + 1]) && ELEMENTS.has(c + tok[i + 1])) sym += tok[i + 1];
+          if (!ELEMENTS.has(sym)) return null;
+          syms.add(sym); out += sym; i += sym.length; prev = "el";
+        } else if (/\d/.test(c)) {
+          let n = ""; while (i < tok.length && /\d/.test(tok[i])) n += tok[i++];
+          if (prev === "el" || prev === "close") { out += "<sub>" + n + "</sub>"; nums.push(+n); }
+          else out += n; // coefficient, e.g. the 5 in ·5H2O
+          prev = "num";
+        } else if ("([".includes(c)) { out += c; i++; prev = "open"; }
+        else if (")]".includes(c)) { out += c; i++; prev = "close"; }
+        else if (c === "·" || c === ".") { out += "·"; i++; prev = "dot"; }
+        else return null;
+      }
+      if (!nums.length) return null;
+      if (syms.size < 2 && nums.some(n => n > 8)) return null; // e.g. B121, B43 are vial codes, not boron
+      return out;
+    }
     function subFormula(s) {
-      return (s || "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;")
-        .replace(/([A-Za-z\)\]])(\d+)/g, (m, pre, dig, off, full) => {
-          const before = full.slice(0, off + 1).toLowerCase();
-          if (/(^|[^a-z])(c?m|dm)$/.test(before)) return m; // skip cm3 / dm3 / m3
-          return pre + "<sub>" + dig + "</sub>";
-        });
+      const e = (s || "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+      return e.replace(/[A-Z(\[][A-Za-z0-9()\[\]·.]*[A-Za-z0-9)\]]/g, tok => {
+        let lead = "", trail = "";
+        while (/^[(\[]/.test(tok) && !/[)\]]/.test(tok)) { lead += tok[0]; tok = tok.slice(1); }      // "(H2SO4" → "(" + …
+        while (/[)\].]$/.test(tok) && (tok.split("(").length < tok.split(")").length || tok.endsWith("."))) {
+          trail = tok.slice(-1) + trail; tok = tok.slice(0, -1);                                    // "NaOH)" / "CO2."
+        }
+        const f = tok && formulaHTML(tok);
+        return lead + (f || tok) + trail;
+      });
     }
 
     /* Experiment library: key = syllabus|year (several saved titles per key are allowed).
@@ -731,7 +941,42 @@
          chemicals  — { name, qty, notes }
          apparatus  — [name, qty] or [name, qty, tick-box name] when the wording differs from APPARATUS_MASTER
          safety / precautions — optional; true = Yes, false = Not applicable. Omit to leave them for the teacher. */
-    const EXPERIMENT_LIBRARY = {
+    const CHEM_LIBRARY = {
+      /* Topical practicals, filed by chapter (Syllabus = "Topical"). Source: Requisition Form - QA 2026 (Reeve). */
+      "Topical|Ch 9 – Qualitative Analysis": [
+        {
+          title: "Qualitative Analysis (QA) – Tests for Cations, Anions and Gases", candidates: 40, setsPerLab: 40,
+          bench: ["2", "1", null, "1", "1", "saturated", "0.2", "0.05", null, null],
+          chemicals: [
+            { name: "Ammonium chloride solution", qty: "1", notes: "For cation test" },
+            { name: "Zinc sulfate solution", qty: "1", notes: "For cation test" },
+            { name: "Aluminium nitrate solution", qty: "1", notes: "For cation test" },
+            { name: "Iron(II) sulfate solution", qty: "1", notes: "For cation test" },
+            { name: "Iron(III) sulfate solution", qty: "1", notes: "For cation test" },
+            { name: "Copper(II) sulfate solution", qty: "1", notes: "For cation test" },
+            { name: "Calcium chloride solution", qty: "1", notes: "For cation test" },
+            { name: "Sodium carbonate solution", qty: "1", notes: "For anion test" },
+            { name: "Sodium sulfate solution", qty: "1", notes: "For anion test" },
+            { name: "Sodium nitrate", qty: "1", notes: "For anion test" },
+            { name: "Sodium chloride", qty: "1", notes: "For anion test" },
+            { name: "Aluminium foil", qty: "1", notes: "For anion test" },
+            { name: "Magnesium ribbon", qty: "1", notes: "For gas test" },
+            { name: "Hydrogen peroxide solution", qty: "1", notes: "For gas test" },
+            { name: "Manganese(IV) oxide powder", qty: "1", notes: "For gas test" },
+            { name: "Calcium carbonate powder", qty: "1", notes: "For gas test" },
+          ],
+          apparatus: [
+            ["Wooden splints", 2],
+            ["Red and blue litmus paper (2 of each colour)", 1, "Red and blue litmus paper"],
+            ["Test tubes", 6],
+            ["Lighter", 1],
+            ["Delivery tube (test-tube)", 1],
+            ["Safety goggles", 1],
+          ],
+          safety: [true, true, true, null, null, null],  /* rows 4–6 left for the teacher (not marked on the source form) */
+          precautions: [true, true, false, false]
+        },
+      ],
       "6092|2018": [
         {
           title: "2018 Pure Chemistry Prelim Practical", candidates: 40, setsPerLab: 40,
@@ -1375,16 +1620,22 @@
         },
         {
           title: "2025 Pure Chemistry 'O' Level Practical — Question 1 only", candidates: 40, setsPerLab: 40,
+          bench: [null, null, null, null, null, null, null, null, null, null],
           chemicals: [
+            { name: "A (Sulfuric Acid)", qty: "280 cm³", notes: "*Highly Corrosive - Cautiously pour 42 cm³ of stock chemical for Sulfuric Acid into 500 cm³ of deionised water with continuous stirring and make up to 1 dm³ with deionised water. Ensure that the solution is cooled to room temperature" },
+            { name: "B (Sodium Hydroxide)", qty: "280 cm³", notes: "*Highly Corrosive - Dissolve 52 g of Sodium Hydroxide carefully in 1 dm³ of Deionised water. Ensure that this solution is cooled to room temperature before dispensing it into the container labelled 'B'" },
           ],
           apparatus: [
-            ["Dropper / teat pipette", 2],
+            ["Dropper / teat pipette", 4],
             ["Polystyrene cup", 1],
             ["Beaker (250 cm³)", 1],
             ["Measuring cylinder (50 ml)", 1, "Measuring cylinder"],
             ["Burette + burette clamp and stand", 1],
             ["Filter funnel", 1],
             ["Thermometer", 1],
+            ["Wash bottle (distilled water)", 1],
+            ["Safety goggles", 1],
+            ["Glass rod", 1],
           ],
           safety: [true, true, true, false, false, false],
           precautions: [true, true, false, false]
@@ -2070,6 +2321,1393 @@
         },
       ],
     };
+
+    /* ---------- Starter lists for Biology, Physics and Lower Secondary Science (for HOD review) ---------- */
+    const BIO_APPARATUS = [
+      "Beaker (100 cm³)", "Beaker (250 cm³)", "Boiling tube", "Bunsen burner", "Cork borer", "Cover slips",
+      "Dissecting board + dissecting kit", "Dropper / teat pipette", "Electronic balance", "Filter funnel", "Filter papers",
+      "Forceps", "Glass rod", "Heatproof mat", "Lighter", "Marker pen", "Measuring cylinder", "Microscope", "Microscope slides",
+      "Mortar and pestle", "Mounting needle", "Paper towels", "Petri dish", "Potometer", "Ruler (30 cm)", "Safety goggles", "Scalpel",
+      "Spotting tile", "Stopwatch", "Syringe (10 cm³)", "Test tubes", "Test-tube holder", "Test-tube rack", "Thermometer",
+      "Tripod + wire gauze", "Visking tubing", "Wash bottle (distilled water)", "Waste container (labelled 'waste')",
+      "Water bath", "White tile"
+    ];
+    const BIO_BENCH = [
+      { name: "iodine solution", formula: "", conc: "", molar: false },
+      { name: "Benedict's solution", formula: "", conc: "", molar: false },
+      { name: "biuret reagent", formula: "", conc: "", molar: false },
+      { name: "ethanol", formula: "C2H5OH", conc: "absolute", molar: false },
+      { name: "hydrogencarbonate indicator", formula: "", conc: "", molar: false }
+    ];
+    const PHY_APPARATUS = [
+      "Ammeter", "Bar magnets (pair)", "Beaker (250 cm³)", "Bunsen burner", "Cells (1.5 V) + cell holder", "Connecting wires",
+      "Convex lens + lens holder", "Crocodile clips", "Electronic balance", "Glass block (rectangular)", "Light bulb + holder",
+      "Measuring cylinder", "Metre rule", "Micrometer screw gauge", "Newton meter (spring balance)", "Optical pins", "Pendulum bob + string",
+      "Plane mirror", "Plasticine", "Power supply (d.c.)", "Protractor", "Ray box", "Resistors (assorted)", "Retort stand + clamp",
+      "Rheostat", "Screen (white card)", "Set square", "Slotted masses + hanger", "Spring (helical)", "Stopwatch", "Switch",
+      "Thermometer", "Tripod + wire gauze", "Vernier calipers", "Voltmeter"
+    ];
+    const LSS_APPARATUS = [
+      "Ammeter", "Beaker (100 cm³)", "Beaker (250 cm³)", "Boiling tube", "Bunsen burner", "Cells (1.5 V) + cell holder",
+      "Conical flask (250 cm³)", "Connecting wires", "Cover slips", "Dropper / teat pipette", "Electronic balance", "Evaporating dish",
+      "Filter funnel", "Filter papers", "Glass rod", "Heatproof mat", "Light bulb + holder", "Lighter", "Magnifying glass",
+      "Measuring cylinder", "Metre rule", "Microscope", "Microscope slides", "Newton meter (spring balance)", "Petri dish",
+      "Power supply (d.c.)", "Red and blue litmus paper", "Ruler (30 cm)", "Safety goggles", "Spatula", "Spotting tile", "Stopwatch",
+      "Switch", "Test tubes", "Test-tube holder", "Test-tube rack", "Thermometer", "Tongs", "Tripod + wire gauze",
+      "Universal indicator paper", "Wash bottle (distilled water)", "Waste container (labelled 'waste')", "Wooden splints"
+    ];
+    const LSS_BENCH = [
+      { name: "dilute hydrochloric acid", formula: "HCl", conc: "1", molar: true },
+      { name: "aqueous sodium hydroxide", formula: "NaOH", conc: "1", molar: true },
+      { name: "universal indicator solution", formula: "", conc: "", molar: false },
+      { name: "limewater", formula: "Ca(OH)2", conc: "saturated", molar: false },
+      { name: "iodine solution", formula: "", conc: "", molar: false },
+      { name: "Benedict's solution", formula: "", conc: "", molar: false }
+    ];
+
+    /* LSS experiment library (2027) — from 'LSS practicals for 2026 (populated).xlsx', Sheet1. Quantities are per set. */
+    const LSS_LIBRARY = {
+      "Sec 1|2027": [
+        {
+          "title": "Ch 1 · 1.4.3 Safety Precautions When Using a Bunsen Burner (G2 & G3) — AB 1A pg 27-28",
+          "candidates": 40,
+          "setsPerLab": 20,
+          "chemicals": [],
+          "apparatus": [
+            [
+              "Bunsen burner",
+              1
+            ],
+            [
+              "Gas tap + rubber tubing",
+              1
+            ],
+            [
+              "Lighter",
+              1
+            ],
+            [
+              "Heatproof mat",
+              1
+            ]
+          ],
+          "safety": [
+            true,
+            "/root/.claude/uploads/a666d557-8852-535c-9e50-c55f385ca16d/a07938f0-lab_requisition_form.html",
+            "/root/.claude/uploads/a666d557-8852-535c-9e50-c55f385ca16d/a07938f0-lab_requisition_form.html",
+            "/root/.claude/uploads/a666d557-8852-535c-9e50-c55f385ca16d/a07938f0-lab_requisition_form.html",
+            "/root/.claude/uploads/a666d557-8852-535c-9e50-c55f385ca16d/a07938f0-lab_requisition_form.html",
+            "/root/.claude/uploads/a666d557-8852-535c-9e50-c55f385ca16d/a07938f0-lab_requisition_form.html"
+          ],
+          "precautions": [
+            true,
+            true,
+            "/root/.claude/uploads/a666d557-8852-535c-9e50-c55f385ca16d/a07938f0-lab_requisition_form.html",
+            "/root/.claude/uploads/a666d557-8852-535c-9e50-c55f385ca16d/a07938f0-lab_requisition_form.html"
+          ]
+        },
+        {
+          "title": "Ch 2 · Investigating Density of Fruits (school practical, G2 & G3)",
+          "candidates": 40,
+          "setsPerLab": 20,
+          "chemicals": [
+            {
+              "name": "Watermelon (demo)",
+              "qty": "1 for the whole level",
+              "notes": "To be purchased and shared across the level"
+            },
+            {
+              "name": "Assorted fruits, e.g. apple, grape, orange",
+              "qty": "",
+              "notes": "Students volunteer to bring; compare peeled vs unpeeled orange"
+            },
+            {
+              "name": "Tap water",
+              "qty": "",
+              "notes": "To fill the displacement can and water tank"
+            }
+          ],
+          "apparatus": [
+            [
+              "Metre rule",
+              1
+            ],
+            [
+              "Measuring tape",
+              1
+            ],
+            [
+              "Digital callipers",
+              1
+            ],
+            [
+              "Measuring cylinder",
+              1
+            ],
+            [
+              "Displacement can",
+              1
+            ],
+            [
+              "Electronic balance",
+              1
+            ],
+            [
+              "Water tank",
+              1
+            ]
+          ],
+          "safety": [
+            "/root/.claude/uploads/a666d557-8852-535c-9e50-c55f385ca16d/a07938f0-lab_requisition_form.html",
+            true,
+            "/root/.claude/uploads/a666d557-8852-535c-9e50-c55f385ca16d/a07938f0-lab_requisition_form.html",
+            "/root/.claude/uploads/a666d557-8852-535c-9e50-c55f385ca16d/a07938f0-lab_requisition_form.html",
+            "/root/.claude/uploads/a666d557-8852-535c-9e50-c55f385ca16d/a07938f0-lab_requisition_form.html",
+            "/root/.claude/uploads/a666d557-8852-535c-9e50-c55f385ca16d/a07938f0-lab_requisition_form.html"
+          ],
+          "precautions": [
+            true,
+            "/root/.claude/uploads/a666d557-8852-535c-9e50-c55f385ca16d/a07938f0-lab_requisition_form.html",
+            "/root/.claude/uploads/a666d557-8852-535c-9e50-c55f385ca16d/a07938f0-lab_requisition_form.html",
+            "/root/.claude/uploads/a666d557-8852-535c-9e50-c55f385ca16d/a07938f0-lab_requisition_form.html"
+          ]
+        },
+        {
+          "title": "Ch 3 · Properties of Solutions & Suspensions (school practical, G2 & G3)",
+          "candidates": 40,
+          "setsPerLab": 20,
+          "chemicals": [
+            {
+              "name": "Solid A – zinc carbonate",
+              "qty": "sufficient",
+              "notes": ""
+            },
+            {
+              "name": "Solid B – copper(II) carbonate",
+              "qty": "sufficient",
+              "notes": ""
+            },
+            {
+              "name": "Solid C – copper(II) sulfate",
+              "qty": "sufficient",
+              "notes": ""
+            },
+            {
+              "name": "Solid D – table salt",
+              "qty": "sufficient",
+              "notes": ""
+            },
+            {
+              "name": "Coarse sugar",
+              "qty": "sufficient",
+              "notes": ""
+            },
+            {
+              "name": "Fine sugar",
+              "qty": "sufficient",
+              "notes": ""
+            },
+            {
+              "name": "Distilled water",
+              "qty": "sufficient",
+              "notes": ""
+            }
+          ],
+          "apparatus": [
+            [
+              "Test tubes",
+              4
+            ],
+            [
+              "Spatula",
+              4
+            ],
+            [
+              "Boiling tube",
+              4
+            ],
+            [
+              "Test-tube rack",
+              1
+            ],
+            [
+              "Glass rod",
+              1
+            ],
+            [
+              "Measuring cylinder (50 cm³)",
+              1
+            ],
+            [
+              "Beaker",
+              1
+            ],
+            [
+              "Thermometer",
+              1
+            ],
+            [
+              "Stopwatch",
+              1
+            ],
+            [
+              "Styrofoam cup",
+              1
+            ],
+            [
+              "Torch light",
+              1
+            ]
+          ],
+          "safety": [
+            "/root/.claude/uploads/a666d557-8852-535c-9e50-c55f385ca16d/a07938f0-lab_requisition_form.html",
+            true,
+            "/root/.claude/uploads/a666d557-8852-535c-9e50-c55f385ca16d/a07938f0-lab_requisition_form.html",
+            "/root/.claude/uploads/a666d557-8852-535c-9e50-c55f385ca16d/a07938f0-lab_requisition_form.html",
+            "/root/.claude/uploads/a666d557-8852-535c-9e50-c55f385ca16d/a07938f0-lab_requisition_form.html",
+            "/root/.claude/uploads/a666d557-8852-535c-9e50-c55f385ca16d/a07938f0-lab_requisition_form.html"
+          ],
+          "precautions": [
+            true,
+            true,
+            "/root/.claude/uploads/a666d557-8852-535c-9e50-c55f385ca16d/a07938f0-lab_requisition_form.html",
+            "/root/.claude/uploads/a666d557-8852-535c-9e50-c55f385ca16d/a07938f0-lab_requisition_form.html"
+          ]
+        },
+        {
+          "title": "Ch 4 · 4.2.1 B Filtration (G2 & G3) — AB 1A pg 99-101",
+          "candidates": 40,
+          "setsPerLab": 20,
+          "chemicals": [
+            {
+              "name": "Sand",
+              "qty": "sufficient",
+              "notes": ""
+            },
+            {
+              "name": "Salt",
+              "qty": "5–10 g",
+              "notes": ""
+            },
+            {
+              "name": "Distilled water",
+              "qty": "sufficient",
+              "notes": ""
+            }
+          ],
+          "apparatus": [
+            [
+              "Beaker",
+              2
+            ],
+            [
+              "Conical flask",
+              1,
+              "Conical flask (250 cm³)"
+            ],
+            [
+              "Filter funnel",
+              1
+            ],
+            [
+              "Filter papers",
+              1
+            ],
+            [
+              "Measuring cylinder",
+              1
+            ],
+            [
+              "Glass rod",
+              1
+            ],
+            [
+              "Spatula",
+              1
+            ],
+            [
+              "Wash bottle (distilled water)",
+              1
+            ]
+          ],
+          "safety": [
+            "/root/.claude/uploads/a666d557-8852-535c-9e50-c55f385ca16d/a07938f0-lab_requisition_form.html",
+            true,
+            "/root/.claude/uploads/a666d557-8852-535c-9e50-c55f385ca16d/a07938f0-lab_requisition_form.html",
+            "/root/.claude/uploads/a666d557-8852-535c-9e50-c55f385ca16d/a07938f0-lab_requisition_form.html",
+            "/root/.claude/uploads/a666d557-8852-535c-9e50-c55f385ca16d/a07938f0-lab_requisition_form.html",
+            "/root/.claude/uploads/a666d557-8852-535c-9e50-c55f385ca16d/a07938f0-lab_requisition_form.html"
+          ],
+          "precautions": [
+            true,
+            "/root/.claude/uploads/a666d557-8852-535c-9e50-c55f385ca16d/a07938f0-lab_requisition_form.html",
+            "/root/.claude/uploads/a666d557-8852-535c-9e50-c55f385ca16d/a07938f0-lab_requisition_form.html",
+            "/root/.claude/uploads/a666d557-8852-535c-9e50-c55f385ca16d/a07938f0-lab_requisition_form.html"
+          ]
+        },
+        {
+          "title": "Ch 4 · 4.2.1 E Paper Chromatography (G2 & G3) — AB 1A pg 106-108",
+          "candidates": 40,
+          "setsPerLab": 20,
+          "chemicals": [
+            {
+              "name": "Green food dye",
+              "qty": "1 bottle",
+              "notes": ""
+            },
+            {
+              "name": "Violet food dye",
+              "qty": "1 bottle",
+              "notes": ""
+            }
+          ],
+          "apparatus": [
+            [
+              "Boiling tube",
+              1
+            ],
+            [
+              "Split cork",
+              1
+            ],
+            [
+              "Strip of filter paper",
+              1,
+              "Filter papers"
+            ],
+            [
+              "Test-tube rack",
+              1
+            ],
+            [
+              "Toothpick",
+              1
+            ],
+            [
+              "Pencil",
+              1
+            ],
+            [
+              "Ruler (15 cm)",
+              1
+            ]
+          ],
+          "safety": [
+            "/root/.claude/uploads/a666d557-8852-535c-9e50-c55f385ca16d/a07938f0-lab_requisition_form.html",
+            true,
+            "/root/.claude/uploads/a666d557-8852-535c-9e50-c55f385ca16d/a07938f0-lab_requisition_form.html",
+            "/root/.claude/uploads/a666d557-8852-535c-9e50-c55f385ca16d/a07938f0-lab_requisition_form.html",
+            "/root/.claude/uploads/a666d557-8852-535c-9e50-c55f385ca16d/a07938f0-lab_requisition_form.html",
+            "/root/.claude/uploads/a666d557-8852-535c-9e50-c55f385ca16d/a07938f0-lab_requisition_form.html"
+          ],
+          "precautions": [
+            true,
+            "/root/.claude/uploads/a666d557-8852-535c-9e50-c55f385ca16d/a07938f0-lab_requisition_form.html",
+            "/root/.claude/uploads/a666d557-8852-535c-9e50-c55f385ca16d/a07938f0-lab_requisition_form.html",
+            "/root/.claude/uploads/a666d557-8852-535c-9e50-c55f385ca16d/a07938f0-lab_requisition_form.html"
+          ]
+        },
+        {
+          "title": "Ch 5 · 5.2.1 Images Formed by a Plane Mirror (G2 & G3) — AB 1B pg 5-9",
+          "candidates": 40,
+          "setsPerLab": 20,
+          "chemicals": [],
+          "apparatus": [
+            [
+              "A4 white paper",
+              1
+            ],
+            [
+              "Pins",
+              2
+            ],
+            [
+              "Plane mirror + mirror holders",
+              1
+            ],
+            [
+              "Ruler (30 cm)",
+              1
+            ],
+            [
+              "Softboard",
+              1
+            ],
+            [
+              "Toothpick",
+              1
+            ],
+            [
+              "Tape / Blu-tack",
+              1
+            ],
+            [
+              "Pencil",
+              1
+            ]
+          ],
+          "safety": [
+            "/root/.claude/uploads/a666d557-8852-535c-9e50-c55f385ca16d/a07938f0-lab_requisition_form.html",
+            "/root/.claude/uploads/a666d557-8852-535c-9e50-c55f385ca16d/a07938f0-lab_requisition_form.html",
+            "/root/.claude/uploads/a666d557-8852-535c-9e50-c55f385ca16d/a07938f0-lab_requisition_form.html",
+            "/root/.claude/uploads/a666d557-8852-535c-9e50-c55f385ca16d/a07938f0-lab_requisition_form.html",
+            "/root/.claude/uploads/a666d557-8852-535c-9e50-c55f385ca16d/a07938f0-lab_requisition_form.html",
+            true
+          ],
+          "precautions": [
+            true,
+            "/root/.claude/uploads/a666d557-8852-535c-9e50-c55f385ca16d/a07938f0-lab_requisition_form.html",
+            "/root/.claude/uploads/a666d557-8852-535c-9e50-c55f385ca16d/a07938f0-lab_requisition_form.html",
+            "/root/.claude/uploads/a666d557-8852-535c-9e50-c55f385ca16d/a07938f0-lab_requisition_form.html"
+          ]
+        },
+        {
+          "title": "Ch 6 · DNA Extraction from Banana (school practical, G2 & G3)",
+          "candidates": 40,
+          "setsPerLab": 20,
+          "chemicals": [
+            {
+              "name": "Banana",
+              "qty": "1 slice per set",
+              "notes": ""
+            },
+            {
+              "name": "Hand soap",
+              "qty": "3 cm³ per set",
+              "notes": ""
+            },
+            {
+              "name": "Salt",
+              "qty": "2 spatulas per set",
+              "notes": ""
+            },
+            {
+              "name": "Distilled water",
+              "qty": "13 cm³ per set",
+              "notes": ""
+            },
+            {
+              "name": "Alcohol (ethanol), chilled",
+              "qty": "9–10 drops per set",
+              "notes": "Keep cold until use; flammable – no naked flames"
+            }
+          ],
+          "apparatus": [
+            [
+              "Beaker",
+              1
+            ],
+            [
+              "Measuring cylinder",
+              1
+            ],
+            [
+              "Glass rod",
+              1
+            ],
+            [
+              "Spatula",
+              1
+            ],
+            [
+              "Pestle and mortar",
+              1
+            ],
+            [
+              "Kitchen towel",
+              1
+            ],
+            [
+              "Filter funnel",
+              1
+            ],
+            [
+              "Test tubes",
+              1
+            ],
+            [
+              "Test-tube rack",
+              1
+            ],
+            [
+              "Dropper / teat pipette",
+              1
+            ]
+          ],
+          "safety": [
+            "/root/.claude/uploads/a666d557-8852-535c-9e50-c55f385ca16d/a07938f0-lab_requisition_form.html",
+            true,
+            "/root/.claude/uploads/a666d557-8852-535c-9e50-c55f385ca16d/a07938f0-lab_requisition_form.html",
+            "/root/.claude/uploads/a666d557-8852-535c-9e50-c55f385ca16d/a07938f0-lab_requisition_form.html",
+            "/root/.claude/uploads/a666d557-8852-535c-9e50-c55f385ca16d/a07938f0-lab_requisition_form.html",
+            "/root/.claude/uploads/a666d557-8852-535c-9e50-c55f385ca16d/a07938f0-lab_requisition_form.html"
+          ],
+          "precautions": [
+            true,
+            true,
+            "/root/.claude/uploads/a666d557-8852-535c-9e50-c55f385ca16d/a07938f0-lab_requisition_form.html",
+            "/root/.claude/uploads/a666d557-8852-535c-9e50-c55f385ca16d/a07938f0-lab_requisition_form.html"
+          ]
+        },
+        {
+          "title": "Ch 6 · 6.1.2 Parts of Plant and Animal Cells (G3 only) — AB 1B pg 41-48",
+          "candidates": 40,
+          "setsPerLab": 20,
+          "chemicals": [
+            {
+              "name": "Onion",
+              "qty": "1 slice per set",
+              "notes": ""
+            },
+            {
+              "name": "Iodine solution",
+              "qty": "1 dropper bottle",
+              "notes": ""
+            },
+            {
+              "name": "Methylene blue",
+              "qty": "1 dropper bottle",
+              "notes": ""
+            },
+            {
+              "name": "Distilled water",
+              "qty": "sufficient",
+              "notes": ""
+            }
+          ],
+          "apparatus": [
+            [
+              "Microscope",
+              1
+            ],
+            [
+              "Microscope slides",
+              2
+            ],
+            [
+              "Cover slips",
+              2
+            ],
+            [
+              "Dropper / teat pipette",
+              2
+            ],
+            [
+              "Mounting needle",
+              1
+            ],
+            [
+              "Forceps",
+              1
+            ],
+            [
+              "Scalpel",
+              1
+            ],
+            [
+              "Toothpick",
+              1
+            ],
+            [
+              "Filter paper / hand towel",
+              1,
+              "Filter papers"
+            ],
+            [
+              "White tile",
+              1
+            ],
+            [
+              "Gloves",
+              1
+            ],
+            [
+              "Wash bottle (distilled water)",
+              1
+            ]
+          ],
+          "safety": [
+            "/root/.claude/uploads/a666d557-8852-535c-9e50-c55f385ca16d/a07938f0-lab_requisition_form.html",
+            true,
+            "/root/.claude/uploads/a666d557-8852-535c-9e50-c55f385ca16d/a07938f0-lab_requisition_form.html",
+            "/root/.claude/uploads/a666d557-8852-535c-9e50-c55f385ca16d/a07938f0-lab_requisition_form.html",
+            true,
+            true
+          ],
+          "precautions": [
+            true,
+            "/root/.claude/uploads/a666d557-8852-535c-9e50-c55f385ca16d/a07938f0-lab_requisition_form.html",
+            "/root/.claude/uploads/a666d557-8852-535c-9e50-c55f385ca16d/a07938f0-lab_requisition_form.html",
+            true
+          ]
+        },
+        {
+          "title": "Ch 7 · 7.4.1 Agar Cubes Change Colour (G2 & G3) — AB 1B pg 83-90",
+          "candidates": 40,
+          "setsPerLab": 20,
+          "chemicals": [
+            {
+              "name": "Agar cubes containing bromothymol blue (2 cm × 2 cm × 2 cm)",
+              "qty": "2 per set",
+              "notes": ""
+            },
+            {
+              "name": "Vinegar solution",
+              "qty": "150 cm³ per set",
+              "notes": ""
+            },
+            {
+              "name": "Bromothymol blue",
+              "qty": "1 bottle",
+              "notes": ""
+            }
+          ],
+          "apparatus": [
+            [
+              "Beaker (250 cm³)",
+              2
+            ],
+            [
+              "Measuring cylinder (100 cm³)",
+              1
+            ],
+            [
+              "Petri dish",
+              2
+            ],
+            [
+              "Tweezers",
+              1
+            ],
+            [
+              "Ruler (15 cm)",
+              1
+            ],
+            [
+              "Stopwatch",
+              1
+            ]
+          ],
+          "safety": [
+            "/root/.claude/uploads/a666d557-8852-535c-9e50-c55f385ca16d/a07938f0-lab_requisition_form.html",
+            true,
+            "/root/.claude/uploads/a666d557-8852-535c-9e50-c55f385ca16d/a07938f0-lab_requisition_form.html",
+            "/root/.claude/uploads/a666d557-8852-535c-9e50-c55f385ca16d/a07938f0-lab_requisition_form.html",
+            "/root/.claude/uploads/a666d557-8852-535c-9e50-c55f385ca16d/a07938f0-lab_requisition_form.html",
+            "/root/.claude/uploads/a666d557-8852-535c-9e50-c55f385ca16d/a07938f0-lab_requisition_form.html"
+          ],
+          "precautions": [
+            true,
+            true,
+            "/root/.claude/uploads/a666d557-8852-535c-9e50-c55f385ca16d/a07938f0-lab_requisition_form.html",
+            "/root/.claude/uploads/a666d557-8852-535c-9e50-c55f385ca16d/a07938f0-lab_requisition_form.html"
+          ]
+        },
+        {
+          "title": "Ch 8 · 8.3.1 What Are Elements and Compounds Made up of? (G2 & G3) — AB 1B pg 109-112",
+          "candidates": 40,
+          "setsPerLab": 20,
+          "chemicals": [],
+          "apparatus": [
+            [
+              "Molecular model kit",
+              1
+            ]
+          ],
+          "safety": [
+            "/root/.claude/uploads/a666d557-8852-535c-9e50-c55f385ca16d/a07938f0-lab_requisition_form.html",
+            "/root/.claude/uploads/a666d557-8852-535c-9e50-c55f385ca16d/a07938f0-lab_requisition_form.html",
+            "/root/.claude/uploads/a666d557-8852-535c-9e50-c55f385ca16d/a07938f0-lab_requisition_form.html",
+            "/root/.claude/uploads/a666d557-8852-535c-9e50-c55f385ca16d/a07938f0-lab_requisition_form.html",
+            "/root/.claude/uploads/a666d557-8852-535c-9e50-c55f385ca16d/a07938f0-lab_requisition_form.html",
+            "/root/.claude/uploads/a666d557-8852-535c-9e50-c55f385ca16d/a07938f0-lab_requisition_form.html"
+          ],
+          "precautions": [
+            true,
+            "/root/.claude/uploads/a666d557-8852-535c-9e50-c55f385ca16d/a07938f0-lab_requisition_form.html",
+            "/root/.claude/uploads/a666d557-8852-535c-9e50-c55f385ca16d/a07938f0-lab_requisition_form.html",
+            "/root/.claude/uploads/a666d557-8852-535c-9e50-c55f385ca16d/a07938f0-lab_requisition_form.html"
+          ]
+        }
+      ],
+      "Sec 2|2027": [
+        {
+          "title": "Ch 9 · 9.2.2 A Comparing Weight and Mass (G2 & G3) — AB 2A pg 7-10",
+          "candidates": 40,
+          "setsPerLab": 20,
+          "chemicals": [],
+          "apparatus": [
+            [
+              "Retort stand",
+              1
+            ],
+            [
+              "10 N spring balance",
+              1,
+              "Newton meter (spring balance)"
+            ],
+            [
+              "50 g slotted mass hanger",
+              1
+            ],
+            [
+              "50 g slotted masses",
+              3
+            ]
+          ],
+          "safety": [
+            "/root/.claude/uploads/a666d557-8852-535c-9e50-c55f385ca16d/a07938f0-lab_requisition_form.html",
+            "/root/.claude/uploads/a666d557-8852-535c-9e50-c55f385ca16d/a07938f0-lab_requisition_form.html",
+            "/root/.claude/uploads/a666d557-8852-535c-9e50-c55f385ca16d/a07938f0-lab_requisition_form.html",
+            "/root/.claude/uploads/a666d557-8852-535c-9e50-c55f385ca16d/a07938f0-lab_requisition_form.html",
+            "/root/.claude/uploads/a666d557-8852-535c-9e50-c55f385ca16d/a07938f0-lab_requisition_form.html",
+            "/root/.claude/uploads/a666d557-8852-535c-9e50-c55f385ca16d/a07938f0-lab_requisition_form.html"
+          ],
+          "precautions": [
+            true,
+            "/root/.claude/uploads/a666d557-8852-535c-9e50-c55f385ca16d/a07938f0-lab_requisition_form.html",
+            "/root/.claude/uploads/a666d557-8852-535c-9e50-c55f385ca16d/a07938f0-lab_requisition_form.html",
+            "/root/.claude/uploads/a666d557-8852-535c-9e50-c55f385ca16d/a07938f0-lab_requisition_form.html"
+          ]
+        },
+        {
+          "title": "Ch 10 · 10.4.2 Heat Transfer by Radiation and Colour (G2 & G3) — AB 2A pg 59-62",
+          "candidates": 40,
+          "setsPerLab": 20,
+          "chemicals": [
+            {
+              "name": "Black construction paper",
+              "qty": "1 sheet per set",
+              "notes": ""
+            },
+            {
+              "name": "White construction paper",
+              "qty": "1 sheet per set",
+              "notes": ""
+            }
+          ],
+          "apparatus": [
+            [
+              "Beaker (50 cm³)",
+              2
+            ],
+            [
+              "Adhesive tape",
+              1
+            ],
+            [
+              "Retort stand",
+              2
+            ],
+            [
+              "Thermometer",
+              1
+            ],
+            [
+              "Measuring cylinder",
+              1
+            ],
+            [
+              "Stopwatch",
+              1
+            ]
+          ],
+          "safety": [
+            "/root/.claude/uploads/a666d557-8852-535c-9e50-c55f385ca16d/a07938f0-lab_requisition_form.html",
+            true,
+            "/root/.claude/uploads/a666d557-8852-535c-9e50-c55f385ca16d/a07938f0-lab_requisition_form.html",
+            "/root/.claude/uploads/a666d557-8852-535c-9e50-c55f385ca16d/a07938f0-lab_requisition_form.html",
+            "/root/.claude/uploads/a666d557-8852-535c-9e50-c55f385ca16d/a07938f0-lab_requisition_form.html",
+            "/root/.claude/uploads/a666d557-8852-535c-9e50-c55f385ca16d/a07938f0-lab_requisition_form.html"
+          ],
+          "precautions": [
+            true,
+            "/root/.claude/uploads/a666d557-8852-535c-9e50-c55f385ca16d/a07938f0-lab_requisition_form.html",
+            "/root/.claude/uploads/a666d557-8852-535c-9e50-c55f385ca16d/a07938f0-lab_requisition_form.html",
+            "/root/.claude/uploads/a666d557-8852-535c-9e50-c55f385ca16d/a07938f0-lab_requisition_form.html"
+          ]
+        },
+        {
+          "title": "Ch 11 · 11.2.3 Action of Different Solutions on Indicators (G2 & G3) — AB 2A pg 83-88",
+          "candidates": 40,
+          "setsPerLab": 20,
+          "chemicals": [
+            {
+              "name": "Dilute sulfuric acid",
+              "qty": "1 bottle",
+              "notes": ""
+            },
+            {
+              "name": "Vinegar",
+              "qty": "1 bottle",
+              "notes": ""
+            },
+            {
+              "name": "Sodium hydroxide solution",
+              "qty": "1 bottle",
+              "notes": ""
+            },
+            {
+              "name": "Soap solution",
+              "qty": "1 bottle",
+              "notes": ""
+            },
+            {
+              "name": "Substance X (distilled water)",
+              "qty": "1 bottle",
+              "notes": ""
+            },
+            {
+              "name": "Aqueous ammonia",
+              "qty": "1 bottle",
+              "notes": ""
+            },
+            {
+              "name": "Ethanoic acid",
+              "qty": "1 bottle",
+              "notes": ""
+            },
+            {
+              "name": "Universal Indicator",
+              "qty": "1 bottle",
+              "notes": ""
+            }
+          ],
+          "apparatus": [
+            [
+              "Test tubes",
+              4
+            ],
+            [
+              "Test-tube rack",
+              1
+            ],
+            [
+              "Red and blue litmus paper",
+              1
+            ],
+            [
+              "Measuring cylinder (50 cm³)",
+              1
+            ],
+            [
+              "Beaker (100 cm³)",
+              2
+            ],
+            [
+              "Glass rod",
+              1
+            ],
+            [
+              "Dropper / teat pipette",
+              2
+            ],
+            [
+              "pH colour chart",
+              1
+            ]
+          ],
+          "safety": [
+            "/root/.claude/uploads/a666d557-8852-535c-9e50-c55f385ca16d/a07938f0-lab_requisition_form.html",
+            true,
+            true,
+            "/root/.claude/uploads/a666d557-8852-535c-9e50-c55f385ca16d/a07938f0-lab_requisition_form.html",
+            "/root/.claude/uploads/a666d557-8852-535c-9e50-c55f385ca16d/a07938f0-lab_requisition_form.html",
+            "/root/.claude/uploads/a666d557-8852-535c-9e50-c55f385ca16d/a07938f0-lab_requisition_form.html"
+          ],
+          "precautions": [
+            true,
+            true,
+            "/root/.claude/uploads/a666d557-8852-535c-9e50-c55f385ca16d/a07938f0-lab_requisition_form.html",
+            "/root/.claude/uploads/a666d557-8852-535c-9e50-c55f385ca16d/a07938f0-lab_requisition_form.html"
+          ]
+        },
+        {
+          "title": "Ch 11 · 11.2.2 Reactions of Acids with Metals and Carbonates (G3 only) — AB 2A pg 79-82",
+          "candidates": 40,
+          "setsPerLab": 20,
+          "chemicals": [
+            {
+              "name": "Hydrochloric acid",
+              "qty": "1 bottle",
+              "notes": ""
+            },
+            {
+              "name": "Magnesium ribbon",
+              "qty": "1 piece per set",
+              "notes": ""
+            },
+            {
+              "name": "Calcium carbonate",
+              "qty": "sufficient",
+              "notes": ""
+            },
+            {
+              "name": "Limewater",
+              "qty": "1 bottle",
+              "notes": ""
+            }
+          ],
+          "apparatus": [
+            [
+              "Test tubes",
+              3
+            ],
+            [
+              "Test-tube rack",
+              1
+            ],
+            [
+              "Wooden splints",
+              1
+            ],
+            [
+              "Bunsen burner",
+              1
+            ],
+            [
+              "Lighter",
+              1
+            ],
+            [
+              "Delivery tube",
+              1
+            ],
+            [
+              "Spatula",
+              1
+            ]
+          ],
+          "safety": [
+            true,
+            true,
+            true,
+            "/root/.claude/uploads/a666d557-8852-535c-9e50-c55f385ca16d/a07938f0-lab_requisition_form.html",
+            "/root/.claude/uploads/a666d557-8852-535c-9e50-c55f385ca16d/a07938f0-lab_requisition_form.html",
+            "/root/.claude/uploads/a666d557-8852-535c-9e50-c55f385ca16d/a07938f0-lab_requisition_form.html"
+          ],
+          "precautions": [
+            true,
+            true,
+            "/root/.claude/uploads/a666d557-8852-535c-9e50-c55f385ca16d/a07938f0-lab_requisition_form.html",
+            "/root/.claude/uploads/a666d557-8852-535c-9e50-c55f385ca16d/a07938f0-lab_requisition_form.html"
+          ]
+        },
+        {
+          "title": "Ch 12 · 12.2.1 Going Outdoors with a Data Logger (G3 only) — AB 2A pg 107-109",
+          "candidates": 40,
+          "setsPerLab": 20,
+          "chemicals": [],
+          "apparatus": [
+            [
+              "Data logger",
+              1
+            ],
+            [
+              "Light intensity probe",
+              1
+            ],
+            [
+              "pH probe",
+              1
+            ],
+            [
+              "Temperature probe",
+              1
+            ],
+            [
+              "Stopwatch",
+              1
+            ]
+          ],
+          "safety": [
+            "/root/.claude/uploads/a666d557-8852-535c-9e50-c55f385ca16d/a07938f0-lab_requisition_form.html",
+            "/root/.claude/uploads/a666d557-8852-535c-9e50-c55f385ca16d/a07938f0-lab_requisition_form.html",
+            "/root/.claude/uploads/a666d557-8852-535c-9e50-c55f385ca16d/a07938f0-lab_requisition_form.html",
+            "/root/.claude/uploads/a666d557-8852-535c-9e50-c55f385ca16d/a07938f0-lab_requisition_form.html",
+            "/root/.claude/uploads/a666d557-8852-535c-9e50-c55f385ca16d/a07938f0-lab_requisition_form.html",
+            "/root/.claude/uploads/a666d557-8852-535c-9e50-c55f385ca16d/a07938f0-lab_requisition_form.html"
+          ],
+          "precautions": [
+            true,
+            "/root/.claude/uploads/a666d557-8852-535c-9e50-c55f385ca16d/a07938f0-lab_requisition_form.html",
+            "/root/.claude/uploads/a666d557-8852-535c-9e50-c55f385ca16d/a07938f0-lab_requisition_form.html",
+            "/root/.claude/uploads/a666d557-8852-535c-9e50-c55f385ca16d/a07938f0-lab_requisition_form.html"
+          ]
+        },
+        {
+          "title": "Ch 13 · 13.1.1 Setting up an Electric Circuit (G2 & G3) — AB 2B pg 1-6",
+          "candidates": 40,
+          "setsPerLab": 20,
+          "chemicals": [],
+          "apparatus": [
+            [
+              "Cell with holder",
+              1,
+              "Cells (1.5 V) + cell holder"
+            ],
+            [
+              "Light bulb + holder",
+              1
+            ],
+            [
+              "Switch",
+              1
+            ],
+            [
+              "Fixed resistor",
+              1
+            ],
+            [
+              "Ammeter",
+              1
+            ],
+            [
+              "Voltmeter",
+              1
+            ],
+            [
+              "Connecting wires (with crocodile clips)",
+              6,
+              "Connecting wires"
+            ]
+          ],
+          "safety": [
+            "/root/.claude/uploads/a666d557-8852-535c-9e50-c55f385ca16d/a07938f0-lab_requisition_form.html",
+            "/root/.claude/uploads/a666d557-8852-535c-9e50-c55f385ca16d/a07938f0-lab_requisition_form.html",
+            "/root/.claude/uploads/a666d557-8852-535c-9e50-c55f385ca16d/a07938f0-lab_requisition_form.html",
+            "/root/.claude/uploads/a666d557-8852-535c-9e50-c55f385ca16d/a07938f0-lab_requisition_form.html",
+            "/root/.claude/uploads/a666d557-8852-535c-9e50-c55f385ca16d/a07938f0-lab_requisition_form.html",
+            "/root/.claude/uploads/a666d557-8852-535c-9e50-c55f385ca16d/a07938f0-lab_requisition_form.html"
+          ],
+          "precautions": [
+            true,
+            "/root/.claude/uploads/a666d557-8852-535c-9e50-c55f385ca16d/a07938f0-lab_requisition_form.html",
+            "/root/.claude/uploads/a666d557-8852-535c-9e50-c55f385ca16d/a07938f0-lab_requisition_form.html",
+            "/root/.claude/uploads/a666d557-8852-535c-9e50-c55f385ca16d/a07938f0-lab_requisition_form.html"
+          ]
+        },
+        {
+          "title": "Ch 13 · 13.2.1 Varying the Arrangement of Fixed Resistors (G3 in AB; 2G2 sheet exists) — AB 2B pg 7-11",
+          "candidates": 40,
+          "setsPerLab": 20,
+          "chemicals": [],
+          "apparatus": [
+            [
+              "Light bulb + holder",
+              2
+            ],
+            [
+              "2 cells with holder",
+              1,
+              "Cells (1.5 V) + cell holder"
+            ],
+            [
+              "Fixed resistor (10 Ω)",
+              3
+            ],
+            [
+              "Plastic strip",
+              1
+            ],
+            [
+              "Switch",
+              2
+            ],
+            [
+              "Connecting wires",
+              10
+            ]
+          ],
+          "safety": [
+            "/root/.claude/uploads/a666d557-8852-535c-9e50-c55f385ca16d/a07938f0-lab_requisition_form.html",
+            "/root/.claude/uploads/a666d557-8852-535c-9e50-c55f385ca16d/a07938f0-lab_requisition_form.html",
+            "/root/.claude/uploads/a666d557-8852-535c-9e50-c55f385ca16d/a07938f0-lab_requisition_form.html",
+            "/root/.claude/uploads/a666d557-8852-535c-9e50-c55f385ca16d/a07938f0-lab_requisition_form.html",
+            "/root/.claude/uploads/a666d557-8852-535c-9e50-c55f385ca16d/a07938f0-lab_requisition_form.html",
+            "/root/.claude/uploads/a666d557-8852-535c-9e50-c55f385ca16d/a07938f0-lab_requisition_form.html"
+          ],
+          "precautions": [
+            true,
+            "/root/.claude/uploads/a666d557-8852-535c-9e50-c55f385ca16d/a07938f0-lab_requisition_form.html",
+            "/root/.claude/uploads/a666d557-8852-535c-9e50-c55f385ca16d/a07938f0-lab_requisition_form.html",
+            "/root/.claude/uploads/a666d557-8852-535c-9e50-c55f385ca16d/a07938f0-lab_requisition_form.html"
+          ]
+        },
+        {
+          "title": "Ch 14 · 14.2.1 Role of Digestive Enzymes (G3 only) — AB 2B pg 37-39",
+          "candidates": 40,
+          "setsPerLab": 20,
+          "chemicals": [
+            {
+              "name": "Carbohydrases",
+              "qty": "1 bottle",
+              "notes": ""
+            },
+            {
+              "name": "Solution X",
+              "qty": "1 bottle",
+              "notes": ""
+            },
+            {
+              "name": "Iodine solution",
+              "qty": "1 dropper bottle",
+              "notes": ""
+            }
+          ],
+          "apparatus": [
+            [
+              "Dropper / teat pipette",
+              4
+            ],
+            [
+              "Test tubes",
+              2
+            ],
+            [
+              "Test-tube rack",
+              1
+            ],
+            [
+              "White tile",
+              1
+            ]
+          ],
+          "safety": [
+            "/root/.claude/uploads/a666d557-8852-535c-9e50-c55f385ca16d/a07938f0-lab_requisition_form.html",
+            true,
+            "/root/.claude/uploads/a666d557-8852-535c-9e50-c55f385ca16d/a07938f0-lab_requisition_form.html",
+            "/root/.claude/uploads/a666d557-8852-535c-9e50-c55f385ca16d/a07938f0-lab_requisition_form.html",
+            "/root/.claude/uploads/a666d557-8852-535c-9e50-c55f385ca16d/a07938f0-lab_requisition_form.html",
+            "/root/.claude/uploads/a666d557-8852-535c-9e50-c55f385ca16d/a07938f0-lab_requisition_form.html"
+          ],
+          "precautions": [
+            true,
+            true,
+            "/root/.claude/uploads/a666d557-8852-535c-9e50-c55f385ca16d/a07938f0-lab_requisition_form.html",
+            "/root/.claude/uploads/a666d557-8852-535c-9e50-c55f385ca16d/a07938f0-lab_requisition_form.html"
+          ]
+        },
+        {
+          "title": "Ch 15 · 15.2.1 Investigating Diffusion Through a Membrane (G2 & G3) — AB 2B pg 65-67",
+          "candidates": 40,
+          "setsPerLab": 20,
+          "chemicals": [
+            {
+              "name": "Distilled water",
+              "qty": "sufficient",
+              "notes": ""
+            },
+            {
+              "name": "Iodine solution",
+              "qty": "1 dropper bottle",
+              "notes": ""
+            },
+            {
+              "name": "Starch powder",
+              "qty": "sufficient",
+              "notes": ""
+            },
+            {
+              "name": "Starch solution",
+              "qty": "sufficient",
+              "notes": ""
+            }
+          ],
+          "apparatus": [
+            [
+              "Boiling tube",
+              1
+            ],
+            [
+              "Dropper / teat pipette",
+              1
+            ],
+            [
+              "String",
+              2
+            ],
+            [
+              "Visking tubing",
+              1
+            ],
+            [
+              "White tile",
+              1
+            ]
+          ],
+          "safety": [
+            "/root/.claude/uploads/a666d557-8852-535c-9e50-c55f385ca16d/a07938f0-lab_requisition_form.html",
+            true,
+            "/root/.claude/uploads/a666d557-8852-535c-9e50-c55f385ca16d/a07938f0-lab_requisition_form.html",
+            "/root/.claude/uploads/a666d557-8852-535c-9e50-c55f385ca16d/a07938f0-lab_requisition_form.html",
+            "/root/.claude/uploads/a666d557-8852-535c-9e50-c55f385ca16d/a07938f0-lab_requisition_form.html",
+            "/root/.claude/uploads/a666d557-8852-535c-9e50-c55f385ca16d/a07938f0-lab_requisition_form.html"
+          ],
+          "precautions": [
+            true,
+            "/root/.claude/uploads/a666d557-8852-535c-9e50-c55f385ca16d/a07938f0-lab_requisition_form.html",
+            "/root/.claude/uploads/a666d557-8852-535c-9e50-c55f385ca16d/a07938f0-lab_requisition_form.html",
+            "/root/.claude/uploads/a666d557-8852-535c-9e50-c55f385ca16d/a07938f0-lab_requisition_form.html"
+          ]
+        },
+        {
+          "title": "Ch 15 · 15.2.2 Effect of Osmosis on Plant Cells (G3 only) — AB 2B pg 71-73",
+          "candidates": 40,
+          "setsPerLab": 20,
+          "chemicals": [
+            {
+              "name": "Distilled water",
+              "qty": "sufficient",
+              "notes": ""
+            },
+            {
+              "name": "60% salt solution",
+              "qty": "sufficient",
+              "notes": ""
+            },
+            {
+              "name": "Potato strips (about 5 cm, similar width and height)",
+              "qty": "2 per set",
+              "notes": ""
+            }
+          ],
+          "apparatus": [
+            [
+              "Kitchen towels",
+              1
+            ],
+            [
+              "Marker pen",
+              1
+            ],
+            [
+              "Petri dish",
+              2
+            ],
+            [
+              "Ruler (30 cm)",
+              1
+            ]
+          ],
+          "safety": [
+            "/root/.claude/uploads/a666d557-8852-535c-9e50-c55f385ca16d/a07938f0-lab_requisition_form.html",
+            true,
+            "/root/.claude/uploads/a666d557-8852-535c-9e50-c55f385ca16d/a07938f0-lab_requisition_form.html",
+            "/root/.claude/uploads/a666d557-8852-535c-9e50-c55f385ca16d/a07938f0-lab_requisition_form.html",
+            "/root/.claude/uploads/a666d557-8852-535c-9e50-c55f385ca16d/a07938f0-lab_requisition_form.html",
+            "/root/.claude/uploads/a666d557-8852-535c-9e50-c55f385ca16d/a07938f0-lab_requisition_form.html"
+          ],
+          "precautions": [
+            true,
+            "/root/.claude/uploads/a666d557-8852-535c-9e50-c55f385ca16d/a07938f0-lab_requisition_form.html",
+            "/root/.claude/uploads/a666d557-8852-535c-9e50-c55f385ca16d/a07938f0-lab_requisition_form.html",
+            "/root/.claude/uploads/a666d557-8852-535c-9e50-c55f385ca16d/a07938f0-lab_requisition_form.html"
+          ]
+        },
+        {
+          "title": "Ch 16 · 16.1.1 Pass It Down (classroom activity, G2 & G3) — AB 2B pg 81-86",
+          "candidates": 40,
+          "setsPerLab": 20,
+          "chemicals": [
+            {
+              "name": "Ice cream sticks, four different colours",
+              "qty": "sufficient",
+              "notes": ""
+            },
+            {
+              "name": "Coloured pencils / crayons",
+              "qty": "1 set",
+              "notes": ""
+            },
+            {
+              "name": "Markers",
+              "qty": "1 set",
+              "notes": ""
+            },
+            {
+              "name": "Outlines of individuals",
+              "qty": "—",
+              "notes": "Activity Book 2B pg 85"
+            }
+          ],
+          "apparatus": [
+            [
+              "Cups",
+              6
+            ]
+          ],
+          "safety": [
+            "/root/.claude/uploads/a666d557-8852-535c-9e50-c55f385ca16d/a07938f0-lab_requisition_form.html",
+            "/root/.claude/uploads/a666d557-8852-535c-9e50-c55f385ca16d/a07938f0-lab_requisition_form.html",
+            "/root/.claude/uploads/a666d557-8852-535c-9e50-c55f385ca16d/a07938f0-lab_requisition_form.html",
+            "/root/.claude/uploads/a666d557-8852-535c-9e50-c55f385ca16d/a07938f0-lab_requisition_form.html",
+            "/root/.claude/uploads/a666d557-8852-535c-9e50-c55f385ca16d/a07938f0-lab_requisition_form.html",
+            "/root/.claude/uploads/a666d557-8852-535c-9e50-c55f385ca16d/a07938f0-lab_requisition_form.html"
+          ],
+          "precautions": [
+            "/root/.claude/uploads/a666d557-8852-535c-9e50-c55f385ca16d/a07938f0-lab_requisition_form.html",
+            "/root/.claude/uploads/a666d557-8852-535c-9e50-c55f385ca16d/a07938f0-lab_requisition_form.html",
+            "/root/.claude/uploads/a666d557-8852-535c-9e50-c55f385ca16d/a07938f0-lab_requisition_form.html",
+            "/root/.claude/uploads/a666d557-8852-535c-9e50-c55f385ca16d/a07938f0-lab_requisition_form.html"
+          ]
+        }
+      ]
+    };
+
+    /* ---------- Subjects (home page cards). Edit names, labs, classes and syllabi here. ---------- */
+    const ALL_LABS = ["Bio Lab 1", "Bio Lab 2", "Chem Lab 1", "Chem Lab 2", "Physics Lab 1", "Physics Lab 2"];
+    const CHEM_TEACHERS = ["Joan", "Pris", "Reeve", "Xiao Hui", "Zi Hui"];
+    const BIO_TEACHERS = ["Aaron", "Gregory", "Siew Sia"];
+    const PHY_TEACHERS = ["Beng Choo", "Cassandra", "Kim Kia", "Tseng"];
+    /* Sec 3–4 Chemistry and Physics: the classes depend on the G-level picked.
+       Sec 5 (G2 only) shows Dyn. With no G-level, or G1 (classes to be confirmed), the subject's normal "classes" list is shown. */
+    const UPPER_CLASSES_BY_G = {
+      G3: ["Rsp", "Dyn", "Itg", "Cmt", "Thk"],
+      G2: ["Asp", "Chr", "Cmt", "Etp"]
+    };
+    const SEC5_CLASSES_BY_G = { G2: ["Dyn"] }; // Sec 5 is G2 only
+    const SUBJECTS = {
+      lss: {
+        name: "Lower Secondary Science", emoji: "🔬", css: "lss", blurb: "Sec 1 and Sec 2 Science practicals",
+        docTitle: "Lower Secondary Science Laboratory Requisition Form",
+        teachers: [...CHEM_TEACHERS, ...BIO_TEACHERS, ...PHY_TEACHERS].sort((a, b) => a.localeCompare(b)), defaultTeacher: "",
+        labs: ALL_LABS, levels: ["1", "2"], classes: ["Rsp", "Itg", "Cmt", "Etp", "Dyn", "Thk", "Chr", "Asp"],
+        syllabi: ["Sec 1", "Sec 2"], syllabusLabel: "Level",
+        bench: LSS_BENCH, benchOn: false, apparatus: LSS_APPARATUS, library: LSS_LIBRARY,
+        chemHeading: "🧫 Requisition List — Chemicals & Materials", chemSub: "Other chemicals / materials", chemDoc: "Chemicals / materials required"
+      },
+      biology: {
+        name: "Biology", emoji: "🌿", css: "bio", blurb: "6093 Biology and 5088 Science (Biology)",
+        docTitle: "Biology Laboratory Requisition Form",
+        teachers: BIO_TEACHERS, defaultTeacher: "",
+        labs: ["Bio Lab 1", "Bio Lab 2"], levels: ["3", "4", "5"], classes: ["Rsp"],
+        syllabi: ["6093", "5088"], syllabusLabel: "Syllabus",
+        bench: BIO_BENCH, benchOn: false, apparatus: BIO_APPARATUS, library: {},
+        chemHeading: "🧫 Requisition List — Chemicals & Specimens", chemSub: "Other chemicals / specimens / materials", chemDoc: "Chemicals / specimens required"
+      },
+      chemistry: {
+        name: "Chemistry", emoji: "⚗️", css: "chem", blurb: "6092 Chemistry and 5086 Science (Chemistry)",
+        docTitle: "Chemistry Laboratory Requisition Form",
+        teachers: CHEM_TEACHERS, defaultTeacher: "Pris",
+        labs: CHEM_LABS, levels: ["3", "4", "5"], classes: ["Rsp", "Dyn"], classesByG: { "3": UPPER_CLASSES_BY_G, "4": UPPER_CLASSES_BY_G, "5": SEC5_CLASSES_BY_G },
+        syllabi: ["6092", "5086", "Topical"], syllabusLabel: "Syllabus",
+        bench: CHEM_BENCH, benchOn: true, apparatus: CHEM_APPARATUS, library: CHEM_LIBRARY,
+        chemHeading: "🧫 Requisition List — Chemicals", chemSub: "Other chemicals / solutions", chemDoc: "Chemicals required"
+      },
+      physics: {
+        name: "Physics", emoji: "🧲", css: "phy", blurb: "6091 Physics and 5086 Science (Physics)",
+        docTitle: "Physics Laboratory Requisition Form",
+        teachers: PHY_TEACHERS, defaultTeacher: "",
+        labs: ["Physics Lab 1", "Physics Lab 2"], levels: ["3", "4", "5"], classes: ["Rsp", "Dyn"], classesByG: { "3": UPPER_CLASSES_BY_G, "4": UPPER_CLASSES_BY_G, "5": SEC5_CLASSES_BY_G },
+        syllabi: ["6091", "5086"], syllabusLabel: "Syllabus",
+        bench: [], benchOn: false, apparatus: PHY_APPARATUS, library: {},
+        chemHeading: "🧰 Requisition List — Materials", chemSub: "Materials / consumables", chemDoc: "Materials required"
+      }
+    };
+    /* The current subject's lists (set by openSubject) */
+    let SUBJ = SUBJECTS.chemistry, SUBJ_KEY = "chemistry";
+    let LABS = CHEM_LABS, APPARATUS_MASTER = CHEM_APPARATUS, BENCH_REAGENTS = CHEM_BENCH, EXPERIMENT_LIBRARY = CHEM_LIBRARY;
     /* ======================= end CONFIG ======================= */
 
     const SAFETY_ITEMS = [
@@ -2145,15 +3783,57 @@
     function timeOpts() { return `<option value="">— select —</option>` + TIMES.map(t => `<option>${t}</option>`).join("") + `<option>Other</option>`; }
     function timeSel(sel) { sel.nextElementSibling.style.display = sel.value === "Other" ? "block" : "none"; }
     function sTime(s, base) { const sel = s.querySelector("." + base + "Sel"); return sel.value === "Other" ? s.querySelector("." + base + "Other").value : sel.value; }
-    function sClassVal(s) { const lvl = s.querySelector(".sLevel").value; const cn = s.querySelector(".sClassName"); const name = cn.value === "Others" ? s.querySelector(".sClassOther").value : cn.value; return (lvl + " " + name).trim(); }
+    /* G-levels offered for a level: Sec 1–4 → G1, G2, G3; Sec 5 → G2 only. Edit here if this changes. */
+    function gLevelsFor(level) { return level === "5" ? ["G2"] : ["G1", "G2", "G3"]; }
+    function renderG(s, keep) {
+      const box = s.querySelector(".sG");
+      const cur = keep !== undefined ? keep : ((box.querySelector(".gBtn.on") || {}).dataset || {}).g || "";
+      const opts = gLevelsFor(s.querySelector(".sLevel").value);
+      const sel = opts.length === 1 ? opts[0] : (opts.includes(cur) ? cur : "");
+      box.innerHTML = opts.map(g => `<button type="button" class="gBtn${g === sel ? " on" : ""}" data-g="${g}" onclick="tapG(this)">${g}</button>`).join("");
+      renderClasses(s);
+    }
+    function tapG(btn) {
+      const was = btn.classList.contains("on");
+      btn.parentElement.querySelectorAll(".gBtn").forEach(b => b.classList.remove("on"));
+      if (!was || btn.parentElement.children.length === 1) btn.classList.add("on");
+      renderClasses(btn.closest(".session"));
+    }
+    function classesFor(level, g) {
+      const byG = SUBJ.classesByG && SUBJ.classesByG[level];
+      return (byG && byG[g]) || SUBJ.classes;
+    }
+    /* Rebuild the class tick-boxes for the session's level + G-level, keeping ticks on classes that remain */
+    function renderClasses(s, ticked) {
+      const keep = ticked || [...s.querySelectorAll(".sCls:checked")].map(c => c.value);
+      const list = classesFor(s.querySelector(".sLevel").value, sGVal(s));
+      s.querySelector(".sClsList").innerHTML = list.map(c =>
+        `<label class="pill"><input type="checkbox" class="sCls" value="${c}"${keep.includes(c) ? " checked" : ""}> ${c}</label>`).join("");
+    }
+    function sGVal(s) { const b = s.querySelector(".sG .gBtn.on"); return b ? b.dataset.g : ""; }
+    function sClassList(s) {
+      const list = [...s.querySelectorAll(".sCls:checked")].map(c => c.value);
+      if (s.querySelector(".sClsOthers").checked && s.querySelector(".sClassOther").value.trim()) list.push(s.querySelector(".sClassOther").value.trim());
+      return list;
+    }
+    /* e.g. "3 Rsp/Dyn (G3)" */
+    function sClassVal(s) {
+      const lvl = s.querySelector(".sLevel").value, g = sGVal(s), cls = sClassList(s).join("/");
+      return ((lvl + " " + cls).trim() + (g ? ` (${g})` : "")).trim();
+    }
     function sTeacherVal(s) { const sel = s.querySelector(".sTeacher"); return (sel.value === "Other" ? s.querySelector(".sTeacherOther").value : sel.value).trim(); }
     function teacherVal() { const v = document.getElementById("teacherName").value; return (v === "Other" ? document.getElementById("teacherOther").value : v).trim(); }
+    function teacherOpts() {
+      return (SUBJ.defaultTeacher ? "" : `<option value="">— select —</option>`) +
+        SUBJ.teachers.map(t => `<option${t === SUBJ.defaultTeacher ? " selected" : ""}>${t}</option>`).join("") + `<option>Other</option>`;
+    }
     let sessionCount = 0;
     function addSession(data) {
       sessionCount++;
       const d = document.createElement("div");
       d.className = "session";
       d.innerHTML = `
+   <button class="btn small dup" title="Duplicate this session" onclick="duplicateSession(this.closest('.session'))">⧉ Copy</button>
    <button class="btn danger small del" onclick="this.parentElement.remove();renumberSessions();checkThreeDays()">✕</button>
    <h3>Session <span class="snum"></span></h3>
    <div class="row">
@@ -2166,12 +3846,19 @@
        <input type="time" class="sEndOther" placeholder="Own timing" style="display:none;margin-top:6px"></div>
    </div>
    <div class="row">
-     <div><label>Class</label>
-       <div style="display:flex;gap:8px">
-         <select class="sLevel" style="flex:1"><option value="">Sec</option><option value="3">Sec 3</option><option value="4">Sec 4</option><option value="5">Sec 5</option></select>
-         <select class="sClassName" style="flex:1" onchange="var s=this.closest('.session');s.querySelector('.sClassOther').style.display=this.value==='Others'?'block':'none'"><option value="">Class</option><option>Rsp</option><option>Dyn</option><option>Others</option></select>
+     <div style="flex:0 0 150px"><label>Level</label>
+       <select class="sLevel" onchange="renderG(this.closest('.session'))"><option value="">Sec</option>${SUBJ.levels.map(l => `<option value="${l}">Sec ${l}</option>`).join("")}</select></div>
+     <div><label>G-level <span class="muted">(optional)</span></label><div class="pills sG"></div></div>
+   </div>
+   <div class="row">
+     <div><label>Class(es) <span class="muted">— tick all classes combining in this session</span></label>
+       <div class="pills sClasses">
+         <span class="sClsList" style="display:contents"></span>
+         <label class="pill"><input type="checkbox" class="sClsOthers" onchange="this.closest('.session').querySelector('.sClassOther').style.display=this.checked?'block':'none'"> Others</label>
        </div>
-       <input type="text" class="sClassOther" placeholder="Specify class" style="display:none;margin-top:6px"></div>
+       <input type="text" class="sClassOther" placeholder="Specify class(es)" style="display:none;margin-top:6px"></div>
+   </div>
+   <div class="row">
      <div><label>Lab</label>
        <select class="sLab" onchange="this.nextElementSibling.style.display=this.value==='Other'?'block':'none'">
          ${LABS.map(l => `<option>${l}</option>`).join("")}<option>Other</option>
@@ -2180,14 +3867,35 @@
      </div>
      <div><label>Teacher</label>
        <select class="sTeacher" onchange="var s=this.closest('.session');s.querySelector('.sTeacherOther').style.display=this.value==='Other'?'block':'none'">
-         <option>Joan</option><option selected>Pris</option><option>Reeve</option><option>Xiao Hui</option><option>Zi Hui</option><option>Other</option>
+         ${teacherOpts()}
        </select>
        <input type="text" class="sTeacherOther" placeholder="Enter name" style="display:none;margin-top:6px">
      </div>
    </div>`;
       document.getElementById("sessions").appendChild(d);
       if (data) { d.querySelector(".sDate").value = data.date || ""; }
+      renderG(d);
       renumberSessions();
+    }
+    function readSession(s) {
+      return {
+        date: s.querySelector(".sDate").value,
+        startSel: s.querySelector(".sStartSel").value, startOther: s.querySelector(".sStartOther").value,
+        endSel: s.querySelector(".sEndSel").value, endOther: s.querySelector(".sEndOther").value,
+        level: s.querySelector(".sLevel").value, g: sGVal(s),
+        classes: [...s.querySelectorAll(".sCls:checked")].map(c => c.value), classOthers: s.querySelector(".sClsOthers").checked,
+        classOther: s.querySelector(".sClassOther").value,
+        lab: s.querySelector(".sLab").value, labOther: s.querySelector(".sLabOther").value,
+        teacher: s.querySelector(".sTeacher").value, teacherOther: s.querySelector(".sTeacherOther").value
+      };
+    }
+    function duplicateSession(s) {
+      addSession();
+      const copy = document.querySelector("#sessions .session:last-child");
+      s.after(copy);
+      fillSession(copy, readSession(s));
+      renumberSessions(); checkThreeDays();
+      copy.scrollIntoView({ behavior: "smooth", block: "nearest" });
     }
     function renumberSessions() {
       document.querySelectorAll("#sessions .session").forEach((s, i) => s.querySelector(".snum").textContent = i + 1);
@@ -2198,8 +3906,63 @@
       const w = document.getElementById("threeDayWarn");
       if (!sub || !dates.length) { w.style.display = "none"; return; }
       const earliest = dates.sort()[0];
-      const diff = (new Date(earliest) - new Date(sub)) / 86400000;
-      w.style.display = diff < 3 ? "block" : "none";
+      w.style.display = workingDaysBetween(sub, earliest) < 3 ? "block" : "none";
+    }
+    /* Working days after the submission date, up to and including the session date (Mon–Fri, excluding PUBLIC_HOLIDAYS). */
+    function workingDaysBetween(fromISO, toISO) {
+      const d = parseISO(fromISO), end = parseISO(toISO);
+      if (end <= d) return 0;
+      let n = 0;
+      while (d < end) {
+        d.setDate(d.getDate() + 1);
+        const day = d.getDay();
+        if (day !== 0 && day !== 6 && !PUBLIC_HOLIDAYS.includes(isoLocal(d))) n++;
+      }
+      return n;
+    }
+    function parseISO(s) { const [y, m, dd] = s.split("-").map(Number); return new Date(y, m - 1, dd); }
+    /* Today's / a date's YYYY-MM-DD in local (Singapore) time — toISOString() would give the UTC date. */
+    function isoLocal(d) {
+      d = d || new Date();
+      return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0");
+    }
+
+    /* ---------- Search saved experiments ---------- */
+    function searchExperiments() {
+      const q = document.getElementById("expSearch").value.trim().toLowerCase();
+      const box = document.getElementById("searchResults");
+      if (q.length < 2) { box.innerHTML = ""; return; }
+      const words = q.split(/\s+/);
+      const hits = [];
+      Object.entries(EXPERIMENT_LIBRARY).forEach(([key, list]) => list.forEach((exp, i) => {
+        const [syl, yr] = key.split("|");
+        const parts = [exp.title, syl, yr,
+          ...exp.chemicals.map(c => c.name + " " + c.notes), ...exp.apparatus.map(a => a[0])];
+        const all = parts.join(" \n ").toLowerCase();
+        if (!words.every(w => all.includes(w))) return;
+        // show which chemical / apparatus line matched (if not just the title)
+        const lines = [...exp.chemicals.map(c => c.name), ...exp.apparatus.map(a => a[0])];
+        const matched = lines.filter(l => words.some(w => l.toLowerCase().includes(w))).slice(0, 3);
+        hits.push({ key, i, exp, syl, yr, matched });
+      }));
+      hits.sort((a, b) => (a.syl === "Topical") - (b.syl === "Topical") || (+b.yr || 0) - (+a.yr || 0) || a.syl.localeCompare(b.syl));
+      const mark = s => { let h = esc(s); words.forEach(w => { h = h.replace(new RegExp("(" + w.replace(/[.*+?^${}()|[\]\\]/g, "\\$&") + ")", "ig"), "<mark>$1</mark>"); }); return h; };
+      box.innerHTML = hits.length
+        ? hits.slice(0, 15).map(h => `<button onclick="pickSearchHit('${h.key}',${h.i})"><b>${mark(h.exp.title)}</b>
+            <span class="hit">${h.syl === "Topical" ? "Topical" : h.syl} · ${h.yr}${h.matched.length ? " — " + h.matched.map(mark).join("; ") : ""}</span></button>`).join("") +
+          (hits.length > 15 ? `<p class="muted">…and ${hits.length - 15} more. Add another word to narrow it down.</p>` : "")
+        : `<p class="muted">No saved experiments match “${esc(q)}”.</p>`;
+    }
+    function pickSearchHit(key, i) {
+      const [syl, yr] = key.split("|");
+      document.getElementById("selSyllabus").value = syl;
+      fillYearOptions(syl);
+      document.getElementById("selYear").value = yr;
+      cascade();
+      document.getElementById("selTitle").value = String(i);
+      titlePicked();
+      document.getElementById("expSearch").value = "";
+      document.getElementById("searchResults").innerHTML = "";
     }
 
     /* ---------- Experiment cascade ---------- */
@@ -2231,8 +3994,8 @@
       if (!exp.chemicals.length) addChem();
       loadApparatus(exp.apparatus);
       clearToggles();
-      (exp.safety || []).forEach((v, i) => setToggle("saf", i, v));
-      (exp.precautions || []).forEach((v, i) => setToggle("prec", i, v));
+      (exp.safety || []).forEach((v, i) => { if (v !== null) setToggle("saf", i, v); });
+      (exp.precautions || []).forEach((v, i) => { if (v !== null) setToggle("prec", i, v); });
       recalcAll();
     }
 
@@ -2262,8 +4025,8 @@
     /* ---------- Communal bench reagents ---------- */
     function buildBench() {
       document.getElementById("benchBody").innerHTML = BENCH_REAGENTS.map((r, i) => `<tr data-i="${i}">
-     <td style="text-align:center"><input type="checkbox" class="benchUse" checked style="width:20px;height:20px;accent-color:var(--credit)"></td>
-     <td>${r.name} (${subFormula(r.formula)})</td>
+     <td style="text-align:center"><input type="checkbox" class="benchUse"${SUBJ.benchOn ? " checked" : ""} style="width:20px;height:20px;accent-color:var(--credit)"></td>
+     <td>${r.name}${r.formula ? " (" + subFormula(r.formula) + ")" : ""}</td>
      <td><input type="text" class="benchConc" value="${r.conc.replace(/"/g, "&quot;")}" style="width:110px;min-height:38px;padding:6px;display:inline-block">${r.molar ? ' <span class="muted">mol/dm³</span>' : ""}</td>
    </tr>`).join("");
     }
@@ -2271,7 +4034,7 @@
     /* Apply a preset's bench concentrations (array in BENCH_REAGENTS order; null = not used). No array = defaults. */
     function setBench(list) {
       document.querySelectorAll("#benchBody tr").forEach((tr, i) => {
-        const v = list ? list[i] : BENCH_REAGENTS[i].conc;
+        const v = list ? list[i] : (SUBJ.benchOn ? BENCH_REAGENTS[i].conc : null);
         tr.querySelector(".benchUse").checked = v !== null && v !== undefined;
         tr.querySelector(".benchConc").value = (v === null || v === undefined) ? BENCH_REAGENTS[i].conc : v;
       });
@@ -2298,6 +4061,7 @@
     }
     function buildApparatusGrid() {
       const g = document.getElementById("apGrid");
+      g.innerHTML = "";
       APPARATUS_MASTER.forEach(name => {
         const l = document.createElement("label");
         l.className = "apChk";
@@ -2332,15 +4096,15 @@
       renumberApparatus();
     }
     function removeApparatusRow(name) {
-      const tr = [...document.querySelectorAll("#apBody tr")].find(r => r.dataset.name === name);
-      if (tr) tr.remove();
+      [...document.querySelectorAll("#apBody tr")].filter(r => r.dataset.name === name).forEach(tr => tr.remove());
       renumberApparatus();
     }
     function removeApRow(btn) {
-      const tr = btn.closest("tr");
-      const cb = [...document.querySelectorAll("#apGrid input")].find(c => c.dataset.name === tr.dataset.name);
-      if (cb) cb.checked = false;
+      const tr = btn.closest("tr"), name = tr.dataset.name;
       tr.remove(); renumberApparatus();
+      const stillThere = [...document.querySelectorAll("#apBody tr")].some(r => r.dataset.name === name);
+      const cb = [...document.querySelectorAll("#apGrid input")].find(c => c.dataset.name === name);
+      if (cb && !stillThere) cb.checked = false;
     }
     function addCustomApparatus() {
       const inp = document.getElementById("apCustomName");
@@ -2430,7 +4194,7 @@
     /* ---------- Save / Load teacher input (draft) ---------- */
     function serializeForm() {
       return {
-        _type: "EVG-lab-req-draft", _v: 1,
+        _type: "EVG-lab-req-draft", _v: 1, subject: SUBJ_KEY,
         teacher: document.getElementById("teacherName").value,
         teacherOther: document.getElementById("teacherOther").value,
         subDate: document.getElementById("subDate").value,
@@ -2439,14 +4203,7 @@
         title: document.getElementById("expTitle").value,
         candidates: document.getElementById("numCandidates").value,
         setsPerLab: document.getElementById("setsPerLab").value,
-        sessions: [...document.querySelectorAll("#sessions .session")].map(s => ({
-          date: s.querySelector(".sDate").value,
-          startSel: s.querySelector(".sStartSel").value, startOther: s.querySelector(".sStartOther").value,
-          endSel: s.querySelector(".sEndSel").value, endOther: s.querySelector(".sEndOther").value,
-          level: s.querySelector(".sLevel").value, className: s.querySelector(".sClassName").value, classOther: s.querySelector(".sClassOther").value,
-          lab: s.querySelector(".sLab").value, labOther: s.querySelector(".sLabOther").value,
-          teacher: s.querySelector(".sTeacher").value, teacherOther: s.querySelector(".sTeacherOther").value
-        })),
+        sessions: [...document.querySelectorAll("#sessions .session")].map(readSession),
         bench: [...document.querySelectorAll("#benchBody tr")].map(tr => ({ use: tr.querySelector(".benchUse").checked, conc: tr.querySelector(".benchConc").value })),
         chems: [...document.querySelectorAll("#chemList .chemItem")].map(c => ({
           name: c.querySelector(".cName").value, qty: c.querySelector(".cQty").value, notes: c.querySelector(".cNotes").value
@@ -2469,17 +4226,28 @@
       setSel("sStartSel", ss.startSel, "sStartOther", ss.startOther);
       setSel("sEndSel", ss.endSel, "sEndOther", ss.endOther);
       const lvl = el.querySelector(".sLevel"); if (lvl) lvl.value = ss.level || "";
-      setSel("sClassName", ss.className, "sClassOther", ss.classOther);
+      renderG(el, ss.g || "");
+      // older drafts stored one class in className
+      let classes = ss.classes || (ss.className && ss.className !== "Others" ? [ss.className] : []);
+      const shown = classesFor(ss.level || "", ss.g || "");
+      const others = ss.classOthers || ss.className === "Others" || classes.some(c => !shown.includes(c));
+      const extra = classes.filter(c => !shown.includes(c));
+      renderClasses(el, classes);
+      el.querySelector(".sClsOthers").checked = !!others;
+      const co = el.querySelector(".sClassOther");
+      co.value = [ss.classOther, ...extra].filter(Boolean).join("/");
+      co.style.display = others ? "block" : "none";
       setSel("sLab", ss.lab, "sLabOther", ss.labOther);
       setSel("sTeacher", ss.teacher, "sTeacherOther", ss.teacherOther);
     }
     function restoreForm(d) {
       const tSel = document.getElementById("teacherName");
-      tSel.value = d.teacher || "Pris";
+      tSel.value = d.teacher || SUBJ.defaultTeacher;
       document.getElementById("teacherOther").value = d.teacherOther || "";
       document.getElementById("teacherOther").style.display = tSel.value === "Other" ? "block" : "none";
       document.getElementById("subDate").value = d.subDate || "";
       document.getElementById("selSyllabus").value = d.syllabus || "";
+      fillYearOptions(d.syllabus || "");
       document.getElementById("selYear").value = d.year || "";
       cascade();
       document.getElementById("expTitle").value = d.title || "";
@@ -2489,7 +4257,7 @@
       (d.sessions && d.sessions.length ? d.sessions : [{}]).forEach(ss => {
         addSession(); fillSession(document.querySelector("#sessions .session:last-child"), ss);
       });
-      if (d.bench) {
+      if (d.bench && (d.subject || "chemistry") === SUBJ_KEY) {
         const rows = [...document.querySelectorAll("#benchBody tr")];
         d.bench.forEach((b, i) => { if (rows[i]) { rows[i].querySelector(".benchUse").checked = b.use !== false; if (b.conc !== undefined) rows[i].querySelector(".benchConc").value = b.conc; } });
       }
@@ -2508,7 +4276,7 @@
       const data = serializeForm();
       const blob = new Blob([JSON.stringify(data, null, 2)], { type: "application/json" });
       const a = document.createElement("a");
-      const dt = data.subDate || new Date().toISOString().slice(0, 10);
+      const dt = data.subDate || isoLocal();
       a.href = URL.createObjectURL(blob);
       a.download = `LabReq_draft_${(data.teacher || "draft")}_${dt}.json`.replace(/\s+/g, "");
       document.body.appendChild(a); a.click(); a.remove(); URL.revokeObjectURL(a.href);
@@ -2520,6 +4288,11 @@
         try {
           const d = JSON.parse(e.target.result);
           if (d._type !== "EVG-lab-req-draft" && !confirm("This file doesn't look like a saved Lab Requisition draft. Load anyway?")) { input.value = ""; return; }
+          const subj = d.subject || "chemistry"; // drafts saved before the home page are Chemistry
+          if (subj !== SUBJ_KEY && SUBJECTS[subj]) {
+            if (!confirm(`This draft is for ${SUBJECTS[subj].name}. Open the ${SUBJECTS[subj].name} form?`)) { input.value = ""; return; }
+            openSubject(subj, true);
+          }
           restoreForm(d);
           alert("Saved input loaded successfully.");
         } catch (err) { alert("Sorry, this file could not be read: " + err.message); }
@@ -2530,6 +4303,7 @@
 
     function validate(d) {
       const w = [];
+      if (!d.teacher) w.push("• Name of teacher not selected");
       if (!d.sessions.length || !d.sessions.some(s => s.date)) w.push("• No session dates entered");
       if (!d.title) w.push("• Experiment title is empty");
       if (!d.chems.length && !d.apparatus.length && !(d.bench || []).some(b => b.use)) w.push("• The requisition lists are empty");
@@ -2569,10 +4343,10 @@
       const sessRow = (label, fn) => `<tr><td class="lbl">${label}</td>${(sess.length ? sess : [{}]).map(s => `<td>${esc(fn(s))}</td>`).join("")}</tr>`;
       const benchUsed = (d.bench || []).filter(b => b.use && (b.conc || b.name));
       const benchRows = benchUsed.map((b, i) => `<tr><td style="width:30pt">${i + 1}.</td>
-    <td>${b.name} (${subFormula(b.formula)})</td>
+    <td>${b.name}${b.formula ? " (" + subFormula(b.formula) + ")" : ""}</td>
     <td style="width:150pt">${b.conc ? esc(b.conc) + (b.molar ? " mol/dm³" : "") : ""}</td></tr>`).join("");
       const chemRows = d.chems.map((c, i) => `<tr><td style="width:30pt">${i + 1}.</td>
-    <td>${subFormula(c.name)}${c.notes ? `<br><span class="small">${nl2br(c.notes)}</span>` : ""}</td>
+    <td>${subFormula(c.name)}${c.notes ? `<br><span class="small">${subFormula(c.notes).replace(/\n/g, "<br>")}</span>` : ""}</td>
     <td style="width:110pt">${esc(c.qty)}</td></tr>`).join("");
       const apRows = d.apparatus.map((a, i) => `<tr><td style="width:30pt">${i + 1}.</td>
     <td>${esc(a.name)}</td><td style="width:110pt">${esc(a.qty)}</td></tr>`).join("");
@@ -2587,10 +4361,10 @@
     <td style="width:70pt;text-align:center">${boxNA(d.precautions[i])}</td></tr>`).join("") +
         `<tr><td>${PREC_ITEMS.length + 1}</td><td colspan="3">Others: please specify — ${esc(d.precOther) || "—"}</td></tr>`;
       return `<html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:w="urn:schemas-microsoft-com:office:word">
-<head><meta charset="utf-8"><title>Science Laboratory Requisition Form</title><style>${css}</style></head>
+<head><meta charset="utf-8"><title>${esc(SUBJ.docTitle)}</title><style>${css}</style></head>
 <body>
 <h1>EVERGREEN SECONDARY SCHOOL</h1>
-<h2>Science Laboratory Requisition Form</h2>
+<h2>${esc(SUBJ.docTitle)}</h2>
 <table class="noborder"><tr>
   <td class="lbl">Name of Teacher:</td><td>${esc(d.teacher)}</td>
   <td class="lbl">Date:</td><td>${fmtDate(d.subDate)}</td></tr></table>
@@ -2603,7 +4377,7 @@ ${sessRow("Class", s => s.cls)}${sessRow("Lab", s => s.lab)}${sessRow("Teacher",
 <p class="gap">&nbsp;</p>
 ${benchRows ? `<table><tr><th style="width:30pt">S/no.</th><th>Communal bench reagents</th><th style="width:150pt">Concentration</th></tr>${benchRows}</table>
 <p class="gap">&nbsp;</p>` : ""}
-${chemRows ? `<table><tr><th style="width:30pt">S/no.</th><th>Chemicals required</th><th style="width:110pt">Qty</th></tr>${chemRows}</table>
+${chemRows ? `<table><tr><th style="width:30pt">S/no.</th><th>${esc(SUBJ.chemDoc)}</th><th style="width:110pt">Qty</th></tr>${chemRows}</table>
 <p class="gap">&nbsp;</p>` : ""}
 ${apRows ? `<table><tr><th style="width:30pt">S/no.</th><th>Apparatus required</th><th style="width:110pt">Qty (per set)</th></tr>${apRows}</table>
 <p class="gap">&nbsp;</p>` : ""}
@@ -2632,9 +4406,9 @@ ${apRows ? `<table><tr><th style="width:30pt">S/no.</th><th>Apparatus required</
       const blob = new Blob(["\ufeff" + html], { type: "application/msword" });
       const a = document.createElement("a");
       const firstDate = d.sessions.map(s => s.date).filter(Boolean).sort()[0] || d.subDate || "draft";
-      const cls = (d.sessions[0] && d.sessions[0].cls ? d.sessions[0].cls.replace(/\s+/g, "") : "");
+      const cls = (d.sessions[0] && d.sessions[0].cls ? d.sessions[0].cls.replace(/[^A-Za-z0-9-]+/g, "") : "");
       a.href = URL.createObjectURL(blob);
-      a.download = `Req_form_${firstDate}${cls ? "_" + cls : ""}.doc`;
+      a.download = `Req_form_${SUBJ.name.replace(/\s+/g, "")}_${firstDate}${cls ? "_" + cls : ""}.doc`;
       document.body.appendChild(a); a.click();
       setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 500);
     }
@@ -2651,15 +4425,21 @@ ${apRows ? `<table><tr><th style="width:30pt">S/no.</th><th>Apparatus required</
 
     /* ---------- Signature pad (mouse / stylus / Apple Pencil) ---------- */
     let sigCtx = null, sigDrawing = false, sigHasInk = false;
-    function initSig() {
+    function sizeSig() {
       const c = document.getElementById("sigPad");
       const rect = c.getBoundingClientRect();
+      if (!rect.width) return;
       const dpr = window.devicePixelRatio || 1;
       c.width = Math.round(rect.width * dpr);
       c.height = Math.round(rect.height * dpr);
       sigCtx = c.getContext("2d");
-      sigCtx.scale(dpr, dpr);
+      sigCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
       sigCtx.lineWidth = 2.2; sigCtx.lineCap = "round"; sigCtx.lineJoin = "round"; sigCtx.strokeStyle = "#111";
+      sigHasInk = false;
+    }
+    function initSig() {
+      const c = document.getElementById("sigPad");
+      sizeSig();
       const pos = e => { const r = c.getBoundingClientRect(); return { x: e.clientX - r.left, y: e.clientY - r.top }; };
       c.addEventListener("pointerdown", e => { sigDrawing = true; sigHasInk = true; c.setPointerCapture(e.pointerId); const p = pos(e); sigCtx.beginPath(); sigCtx.moveTo(p.x, p.y); e.preventDefault(); });
       c.addEventListener("pointermove", e => { if (!sigDrawing) return; const p = pos(e); sigCtx.lineTo(p.x, p.y); sigCtx.stroke(); e.preventDefault(); });
@@ -2678,16 +4458,136 @@ ${apRows ? `<table><tr><th style="width:30pt">S/no.</th><th>Apparatus required</
       img.src = url;
     }
 
+    /* ---------- Autosave (this browser only; the draft file is the copy to keep or share) ---------- */
+    const autosaveKey = () => SUBJ_KEY === "chemistry" ? "evgLabReq.autosave.v1" : "evgLabReq.autosave.v1." + SUBJ_KEY;
+    let autosaveOn = false, lastSaved = "", blankForm = "", autosaveTimer = null;
+    function formSnapshot() { const d = serializeForm(); delete d.subDate; return JSON.stringify(d); }
+    function autosaveTick() {
+      if (!autosaveOn) return;
+      const snap = formSnapshot();
+      if (snap === lastSaved) return;
+      lastSaved = snap;
+      try {
+        if (snap === blankForm) localStorage.removeItem(autosaveKey());
+        else localStorage.setItem(autosaveKey(), JSON.stringify({ savedAt: Date.now(), data: serializeForm() }));
+      } catch (e) { }
+    }
+    function startAutosave() {
+      autosaveOn = true; lastSaved = formSnapshot();
+      if (!autosaveTimer) {
+        autosaveTimer = setInterval(autosaveTick, 3000);
+        window.addEventListener("pagehide", autosaveTick);
+        document.addEventListener("visibilitychange", () => { if (document.visibilityState === "hidden") autosaveTick(); });
+      }
+    }
+    function stopAutosave() { autosaveTick(); autosaveOn = false; }
+    function checkAutosave() {
+      let saved = null;
+      try { saved = JSON.parse(localStorage.getItem(autosaveKey()) || "null"); } catch (e) { }
+      if (!saved || !saved.data) { startAutosave(); return; }
+      const when = new Date(saved.savedAt).toLocaleString("en-GB", { weekday: "short", day: "numeric", month: "short", hour: "numeric", minute: "2-digit", hour12: true });
+      const what = saved.data.title ? ` (“${esc(saved.data.title)}”)` : "";
+      document.getElementById("restoreMsg").innerHTML = `📝 You have unsaved work from <b>${when}</b>${what}.`;
+      document.getElementById("restoreBar").style.display = "flex";
+    }
+    function restoreAutosave() {
+      try { const saved = JSON.parse(localStorage.getItem(autosaveKey())); restoreForm(saved.data); } catch (e) { }
+      document.getElementById("restoreBar").style.display = "none";
+      startAutosave();
+    }
+    function discardAutosave() {
+      try { localStorage.removeItem(autosaveKey()); } catch (e) { }
+      document.getElementById("restoreBar").style.display = "none";
+      startAutosave();
+    }
+
+    /* ---------- Home page and subjects ---------- */
+    function buildHome() {
+      document.getElementById("homeGrid").innerHTML = Object.entries(SUBJECTS).map(([k, s]) =>
+        `<button class="subjCard ${s.css}" onclick="location.hash='${k}'"><span class="emo">${s.emoji}</span>
+          <span class="nm">${s.name}</span><span class="ds">${s.blurb}</span><span class="go">Start requisition →</span></button>`).join("");
+    }
+    function buildSyllabusYear() {
+      const syl = document.getElementById("selSyllabus");
+      syl.innerHTML = `<option value="">— select —</option>` + SUBJ.syllabi.map(s => `<option value="${s}">${s === "Topical" ? "Topical (by chapter)" : s}</option>`).join("") + `<option>Other</option>`;
+      document.querySelector('label[for="selSyllabus"]').textContent = SUBJ.syllabusLabel;
+      fillYearOptions();
+    }
+    /* Year list for exam papers; Chapter list when Syllabus = "Topical". */
+    function fillYearOptions(sylValue) {
+      const syl = sylValue !== undefined ? sylValue : document.getElementById("selSyllabus").value;
+      const sel = document.getElementById("selYear"), lbl = document.querySelector('label[for="selYear"]');
+      if (syl === "Topical") {
+        const chapters = Object.keys(EXPERIMENT_LIBRARY).filter(k => k.startsWith("Topical|")).map(k => k.split("|")[1])
+          .sort((a, b) => (parseInt(a.replace(/\D+/, "")) || 0) - (parseInt(b.replace(/\D+/, "")) || 0));
+        if (lbl) lbl.textContent = "Chapter";
+        sel.innerHTML = `<option value="">— select —</option>` + chapters.map(c => `<option>${c}</option>`).join("");
+        return;
+      }
+      if (lbl) lbl.textContent = "Year";
+      const keep = sel.value;
+      const now = new Date().getFullYear();
+      const years = [...new Set([...Object.keys(EXPERIMENT_LIBRARY).map(k => +k.split("|")[1]).filter(Number.isFinite), now, now + 1])].sort((a, b) => a - b);
+      sel.innerHTML = `<option value="">— select —</option>` + years.map(y => `<option>${y}</option>`).join("") + `<option>Other</option>`;
+      if (keep) sel.value = keep;
+    }
+    /* Reset the whole form for the current subject */
+    function resetForm() {
+      const t = document.getElementById("teacherName");
+      t.innerHTML = teacherOpts(); t.value = SUBJ.defaultTeacher;
+      document.getElementById("teacherOther").value = ""; document.getElementById("teacherOther").style.display = "none";
+      document.getElementById("subDate").value = isoLocal();
+      document.getElementById("sessions").innerHTML = ""; addSession();
+      buildSyllabusYear(); cascade();
+      document.getElementById("expTitle").value = "";
+      document.getElementById("numCandidates").value = 40; document.getElementById("setsPerLab").value = 40;
+      document.getElementById("expSearch").value = ""; document.getElementById("searchResults").innerHTML = "";
+      document.getElementById("searchWrap").style.display = Object.keys(EXPERIMENT_LIBRARY).length ? "" : "none";
+      buildBench();
+      document.getElementById("benchWrap").style.display = BENCH_REAGENTS.length ? "" : "none";
+      document.getElementById("chemHeading").textContent = SUBJ.chemHeading;
+      document.getElementById("chemSubHeading").textContent = SUBJ.chemSub;
+      document.getElementById("addChemBtn").textContent = SUBJ.bench === CHEM_BENCH ? "➕ Add chemical" : "➕ Add item";
+      document.getElementById("chemList").innerHTML = ""; addChem();
+      buildApparatusGrid(); document.getElementById("apBody").innerHTML = ""; document.getElementById("apCustomName").value = "";
+      clearToggles();
+      document.getElementById("safetyOther").value = ""; document.getElementById("precOther").value = "";
+      sizeSig();
+      checkThreeDays();
+    }
+    function openSubject(key, skipAutosaveCheck) {
+      if (autosaveOn) stopAutosave();
+      SUBJ_KEY = key; SUBJ = SUBJECTS[key];
+      if (location.hash.replace("#", "").toLowerCase() !== key) history.replaceState(null, "", "#" + key);
+      LABS = SUBJ.labs; APPARATUS_MASTER = SUBJ.apparatus; BENCH_REAGENTS = SUBJ.bench; EXPERIMENT_LIBRARY = SUBJ.library;
+      document.getElementById("homeView").style.display = "none";
+      document.getElementById("formView").style.display = "";
+      document.getElementById("formHeading").textContent = `${SUBJ.emoji} ${SUBJ.docTitle}`;
+      document.title = `${SUBJ.docTitle} — Evergreen Secondary School`;
+      document.getElementById("restoreBar").style.display = "none";
+      resetForm();
+      blankForm = formSnapshot();
+      if (skipAutosaveCheck) startAutosave(); else checkAutosave();
+      window.scrollTo(0, 0);
+    }
+    function goHome() { location.hash = ""; }
+    function route() {
+      const key = location.hash.replace("#", "").toLowerCase();
+      if (SUBJECTS[key]) { if (key !== SUBJ_KEY || document.getElementById("formView").style.display === "none") openSubject(key); return; }
+      if (autosaveOn) stopAutosave();
+      document.getElementById("formView").style.display = "none";
+      document.getElementById("homeView").style.display = "";
+      document.title = "Science Laboratory Requisition Form — Evergreen Secondary School";
+      window.scrollTo(0, 0);
+    }
+
     /* ---------- Init ---------- */
-    document.getElementById("subDate").value = new Date().toISOString().slice(0, 10);
     document.getElementById("subDate").addEventListener("change", checkThreeDays);
-    buildBench();
-    buildApparatusGrid();
     buildSafetyTables();
-    addSession();
-    addChem();
-    cascade();
+    buildHome();
     initSig();
+    window.addEventListener("hashchange", route);
+    route();
   </script>
 </body>
 
